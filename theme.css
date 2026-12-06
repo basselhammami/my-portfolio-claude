@@ -242,9 +242,11 @@ body.n-bg .back-link:hover {
   box-shadow: 0 0 0 1px var(--t-line);
 }
 
-/* ── Screenshot backdrops: light neutral grey ── */
+/* ── Screenshots: no extra mat, the images bring their own backdrop ── */
 .n-img-block {
-  background-color: #e8e6e2;
+  background-color: transparent;
+  border: none;
+  padding: 0;
 }
 
 /* ── Closing call to action: dark panel, red button ── */
