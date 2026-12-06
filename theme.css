@@ -120,15 +120,18 @@ body.n-bg .back-link:hover {
 .n-hero--photo .n-hero-photo--phone {
   background: radial-gradient(80% 80% at 50% 40%, #34312f 0%, #1e1d1c 100%);
 }
+.n-hero--photo .n-hero-photo--phone {
+  min-height: 30rem;
+}
+/* the phone sits inside the frame, so it never shows at natural size */
 .n-hero--photo .n-hero-photo--phone img {
-  width: auto;
+  position: absolute;
+  inset: 8% 0 0;
+  width: 100%;
   height: 92%;
-  max-height: 34rem;
-  margin-top: 8%;
   aspect-ratio: auto;
   object-fit: contain;
-  object-position: top;
-  align-self: end;
+  object-position: center top;
   filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.5));
 }
 /* Same pastel backdrops as the original home page cards */
@@ -149,8 +152,8 @@ body.n-bg .back-link:hover {
   .n-hero--photo .n-hero-photo--wide img {
     aspect-ratio: 4 / 3;
   }
-  .n-hero--photo .n-hero-photo--phone img {
-    height: 24rem;
+  .n-hero--photo .n-hero-photo--phone {
+    min-height: 26rem;
   }
 }
 

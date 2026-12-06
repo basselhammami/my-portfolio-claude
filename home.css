@@ -355,6 +355,18 @@ img {
   color: var(--ink);
   text-shadow: var(--halo);
 }
+/* On wide screens the bio sits in the open space left of the portrait */
+@media (min-width: 861px) {
+  .h-bio {
+    position: absolute;
+    left: var(--pad);
+    top: 30vh;
+    max-width: min(24rem, 28vw);
+    margin: 0;
+    text-align: left;
+    text-shadow: none;
+  }
+}
 .h-scroll {
   display: grid;
   justify-items: center;
@@ -610,17 +622,17 @@ img {
 /* Screenshot frame */
 .h-shot {
   position: relative;
-  display: grid;
-  place-items: center;
-  height: 100%;
-  max-height: 58vh;
-  min-height: 0;
+  display: block;
+  height: min(52vh, 34rem);
   border-radius: 1.25rem;
   overflow: hidden;
   background: #262524;
   transition: transform 0.6s var(--ease);
 }
+/* Every picture sits inside its frame, so it never shows at natural size */
 .h-shot img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -633,17 +645,14 @@ img {
   background: radial-gradient(80% 80% at 50% 40%, #34312f 0%, #1e1d1c 100%);
 }
 .h-shot--phone img {
-  width: auto;
+  inset: 8% 0 0;
   height: 92%;
-  margin-top: 8%;
   object-fit: contain;
-  object-position: top;
+  object-position: center top;
   filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.5));
 }
 /* Brand photos fill the frame */
 .h-shot--photo img {
-  position: absolute;
-  inset: 0;
   object-fit: cover;
   object-position: center;
 }
@@ -857,8 +866,7 @@ img {
     grid-template-columns: 1fr;
   }
   .h-shot {
-    height: 60vh;
-    max-height: 32rem;
+    height: min(60vh, 32rem);
   }
   .h-work-progress,
   .h-work-hint {
