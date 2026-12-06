@@ -14,8 +14,11 @@
   --t-grey: #e9e6e0;
   --t-line: rgba(20, 19, 19, 0.1);
   --t-muted: #6b6661;
-  --t-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
-  --t-hand: "Caveat", "Segoe Print", cursive;
+  /* Two fonts: Fraunces for headings, Inter for everything else */
+  --t-serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --t-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Arial, sans-serif;
+  --font-sans: var(--t-sans);
   --fg: var(--t-ink);
   --muted: var(--t-muted);
   --border: var(--t-line);
@@ -24,6 +27,7 @@
 body.n-bg {
   background: var(--t-paper);
   color: var(--t-ink);
+  font-family: var(--t-sans);
 }
 
 /* Film grain, same recipe as the home page */
@@ -49,9 +53,11 @@ body.n-bg .site-header.is-scrolled {
   border-bottom-color: var(--t-line);
 }
 body.n-bg .brand {
-  font-family: var(--t-hand);
-  font-size: 1.75rem;
-  font-weight: 700;
+  font-family: var(--t-serif);
+  font-style: italic;
+  font-size: 1.375rem;
+  font-weight: 400;
+  letter-spacing: -0.02em;
   line-height: 1;
   color: var(--t-ink);
 }
@@ -125,11 +131,16 @@ body.n-bg .back-link:hover {
   align-self: end;
   filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.5));
 }
+/* Same pastel backdrops as the original home page cards */
 .n-hero--photo .n-hero-photo--kafu {
-  background: radial-gradient(80% 80% at 50% 40%, #1c3a2a 0%, #171c19 100%);
+  background: linear-gradient(135deg, #d8f1c0 0%, #ebf2b4 100%);
 }
 .n-hero--photo .n-hero-photo--balady {
-  background: radial-gradient(80% 80% at 50% 40%, #173a38 0%, #161c1c 100%);
+  background: linear-gradient(135deg, #c8efe9 0%, #a6e3db 100%);
+}
+.n-hero--photo .n-hero-photo--kafu img,
+.n-hero--photo .n-hero-photo--balady img {
+  filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.18));
 }
 @media (max-width: 720px) {
   .n-hero--photo .n-hero-photo--shot {
@@ -149,7 +160,7 @@ body.n-bg .back-link:hover {
 .n-tagline {
   font-family: var(--t-serif);
   font-weight: 400;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.03em;
   color: var(--t-ink);
 }
 .n-hero-title {
@@ -175,7 +186,7 @@ body.n-bg .back-link:hover {
 /* ── Stats: red numbers are the highlight ── */
 .n-stat-num {
   font-family: var(--t-serif);
-  font-weight: 400;
+  font-weight: 350;
   font-size: clamp(2.75rem, 6vw, 4rem);
   color: var(--t-red);
   letter-spacing: -0.02em;
@@ -204,8 +215,9 @@ body.n-bg .back-link:hover {
 }
 .n-moment-quote {
   font-family: var(--t-serif);
-  font-weight: 400 !important;
-  font-size: clamp(1.75rem, 3.6vw, 2.625rem) !important;
+  font-weight: 300 !important;
+  letter-spacing: -0.02em;
+  font-size: clamp(1.625rem, 3.2vw, 2.375rem) !important;
   line-height: 1.15 !important;
   color: var(--t-paper) !important;
 }

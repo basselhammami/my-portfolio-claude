@@ -21,11 +21,10 @@
   --on-ink-soft: rgba(244, 242, 238, 0.72);
   --on-ink-faint: rgba(244, 242, 238, 0.5);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --f-hand: "Caveat", "Segoe Print", cursive;
-  --f-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
-  --f-sans: "Schibsted Grotesk", "Inter", -apple-system, BlinkMacSystemFont,
-    "Segoe UI", Roboto, Arial, sans-serif;
-  --f-mono: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  /* Two fonts: Fraunces for headings, Inter for everything else */
+  --f-serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --f-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Arial, sans-serif;
   --pad: clamp(1.25rem, 3vw, 2.5rem);
   /* a paper-coloured halo keeps dark text readable over the dotted portrait */
   --halo: 0 0 2px var(--paper), 0 0 14px var(--paper), 0 0 30px var(--paper);
@@ -94,7 +93,7 @@ img {
 
 /* Small spaced-out caps used for labels everywhere */
 .h-label {
-  font-family: var(--f-mono);
+  font-family: var(--f-sans);
   font-size: 0.6875rem;
   font-weight: 500;
   letter-spacing: 0.28em;
@@ -337,8 +336,8 @@ img {
 }
 .h-title {
   margin: 0;
-  font-family: var(--f-hand);
-  font-weight: 700;
+  font-family: var(--f-serif);
+  font-weight: 400;
   font-size: clamp(4rem, 11vw, 9.5rem);
   line-height: 0.85;
   letter-spacing: -0.01em;
@@ -349,8 +348,10 @@ img {
   max-width: 34rem;
   margin: 1.25rem auto 0;
   font-family: var(--f-serif);
+  font-weight: 350;
   font-size: clamp(1.25rem, 2vw, 1.5rem);
   line-height: 1.35;
+  letter-spacing: -0.01em;
   color: var(--ink);
   text-shadow: var(--halo);
 }
@@ -414,7 +415,7 @@ img {
   font-weight: 400;
   font-size: clamp(3rem, 6vw, 5rem);
   line-height: 1;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.03em;
   color: var(--ink);
 }
 
@@ -478,9 +479,10 @@ img {
 }
 .h-step-title {
   margin: 0.6rem 0 0.25rem;
-  font-size: clamp(1.5rem, 2.6vw, 2rem);
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  font-family: var(--f-serif);
+  font-size: clamp(1.625rem, 2.8vw, 2.25rem);
+  font-weight: 450;
+  letter-spacing: -0.025em;
   line-height: 1.15;
 }
 .h-step-sub {
@@ -559,8 +561,9 @@ img {
 }
 .h-panel-title {
   margin: 0;
-  font-size: clamp(2.25rem, 4.4vw, 4rem);
-  font-weight: 700;
+  font-family: var(--f-serif);
+  font-size: clamp(2.5rem, 4.8vw, 4.5rem);
+  font-weight: 400;
   letter-spacing: -0.035em;
   line-height: 1;
 }
@@ -581,6 +584,8 @@ img {
 .h-panel-outcome {
   margin: 0;
   font-family: var(--f-serif);
+  font-weight: 300;
+  letter-spacing: -0.01em;
   font-size: clamp(1.5rem, 2.4vw, 2.125rem);
   line-height: 1.2;
   color: var(--on-ink);
@@ -635,11 +640,26 @@ img {
   object-position: top;
   filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.5));
 }
+/* Brand photos fill the frame */
+.h-shot--photo img {
+  position: absolute;
+  inset: 0;
+  object-fit: cover;
+  object-position: center;
+}
+.h-shot--bottom img {
+  object-position: center bottom;
+}
+/* Same pastel backdrops as the original home page cards */
 .h-shot--kafu {
-  background: radial-gradient(80% 80% at 50% 40%, #1c3a2a 0%, #171c19 100%);
+  background: linear-gradient(135deg, #d8f1c0 0%, #ebf2b4 100%);
 }
 .h-shot--balady {
-  background: radial-gradient(80% 80% at 50% 40%, #173a38 0%, #161c1c 100%);
+  background: linear-gradient(135deg, #c8efe9 0%, #a6e3db 100%);
+}
+.h-shot--kafu img,
+.h-shot--balady img {
+  filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.18));
 }
 .h-panel:hover .h-shot img {
   transform: scale(1.03);
@@ -725,10 +745,12 @@ img {
 }
 .h-end-title {
   margin: 0;
-  font-family: var(--f-hand);
-  font-weight: 700;
-  font-size: clamp(4rem, 12vw, 10rem);
-  line-height: 0.85;
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-weight: 350;
+  font-size: clamp(3.75rem, 11vw, 9rem);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
   color: var(--ink);
 }
 .h-end-links {
