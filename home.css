@@ -652,10 +652,10 @@ html[lang="ru"] {
   background: radial-gradient(80% 80% at 50% 40%, #34312f 0%, #1e1d1c 100%);
 }
 .h-shot--phone img {
-  inset: 8% 0 0;
-  height: 92%;
+  inset: 7% 0;
+  height: 86%;
   object-fit: contain;
-  object-position: center top;
+  object-position: center;
   filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.5));
 }
 /* Brand photos fill the frame */
