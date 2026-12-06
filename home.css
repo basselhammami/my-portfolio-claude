@@ -228,6 +228,8 @@ img {
   position: absolute;
   z-index: 5;
   color: var(--muted);
+  /* fade out as the hero scrolls away, so they never slide under the top bar */
+  opacity: calc(1 - var(--p, 0) * 3);
 }
 .h-corner--bl {
   left: var(--pad);
@@ -276,8 +278,8 @@ html[lang="ru"] {
   width: min(92svh, 100vw);
   aspect-ratio: 1;
   transform-origin: 50% 36%;
-  transform: translateX(calc(-50% - var(--p) * 22vw)) translateY(calc(var(--p) * 18%))
-    scale(calc(1 + var(--p) * 1.15));
+  transform: translateX(calc(-50% - var(--p) * 20vw)) translateY(calc(var(--p) * 8%))
+    scale(calc(1 + var(--p) * 0.45));
   will-change: transform;
   /* fade the shoulders where the photo is cut at its sides */
   -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
@@ -830,7 +832,7 @@ html[lang="ru"] {
   }
   .h-figure-img {
     width: min(135vw, 82svh);
-    transform: translateX(-50%) translateY(calc(var(--p) * 10%)) scale(calc(1 + var(--p) * 0.6));
+    transform: translateX(-50%) translateY(calc(var(--p) * 6%)) scale(calc(1 + var(--p) * 0.3));
   }
   .h-figure-shade {
     background: rgba(244, 242, 238, 0.86);

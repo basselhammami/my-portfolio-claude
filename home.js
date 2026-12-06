@@ -54,10 +54,11 @@
     if (intro && figure && hero) {
       var heroH = hero.offsetHeight;
       var y = -intro.getBoundingClientRect().top;
-      var p = clamp((y - heroH * 0.25) / (heroH * 0.9), 0, 1);
+      var p = clamp((y - heroH * 0.08) / (heroH * 0.7), 0, 1);
       // ease out so the zoom settles softly
       p = 1 - Math.pow(1 - p, 2);
       figure.style.setProperty("--p", p.toFixed(4));
+      intro.style.setProperty("--p", p.toFixed(4));
     }
 
     // Timeline rail fill
