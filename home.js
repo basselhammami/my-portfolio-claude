@@ -74,6 +74,12 @@
       });
     }
 
+    // Bar turns light while it sits over the dark work section
+    if (work) {
+      var wb = work.getBoundingClientRect();
+      document.body.classList.toggle("is-dark-bar", wb.top < 60 && wb.bottom > 60);
+    }
+
     // Sideways track
     if (work && track && travel > 0) {
       var wr = work.getBoundingClientRect();
@@ -148,6 +154,34 @@
       var x = clamp(panel.offsetLeft - (window.innerWidth - panel.offsetWidth) / 2, 0, travel);
       var top = work.getBoundingClientRect().top + window.pageYOffset + x;
       window.scrollTo({ top: top, behavior: reduced ? "auto" : "smooth" });
+    });
+  }
+
+  /* ── Hovering the portrait sharpens the dots into the real photo ── */
+  var figImg = document.querySelector(".h-figure-img");
+  if (figure && figImg && window.matchMedia("(hover: hover)").matches) {
+    var sharp = false;
+    document.addEventListener(
+      "mousemove",
+      function (e) {
+        var r = figImg.getBoundingClientRect();
+        // the person fills roughly the middle of the square photo
+        var inside =
+          e.clientX > r.left + r.width * 0.2 &&
+          e.clientX < r.right - r.width * 0.2 &&
+          e.clientY > r.top + r.height * 0.05 &&
+          e.clientY < Math.min(r.bottom, window.innerHeight) &&
+          !(work && work.getBoundingClientRect().top < e.clientY);
+        if (inside !== sharp) {
+          sharp = inside;
+          figure.classList.toggle("is-sharp", sharp);
+        }
+      },
+      { passive: true }
+    );
+    document.addEventListener("mouseleave", function () {
+      sharp = false;
+      figure.classList.remove("is-sharp");
     });
   }
 

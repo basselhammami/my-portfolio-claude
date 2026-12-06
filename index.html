@@ -4,7 +4,7 @@
     <script>document.documentElement.classList.replace("no-js", "js");</script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#d4121c" />
+    <meta name="theme-color" content="#f4f2ee" />
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=5" />
     <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png?v=5" />
     <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=5" />
@@ -16,14 +16,14 @@
     <meta property="og:description" content="Lead product designer. Compliance and payments platforms at Rakbank, and government maps used by millions across Saudi Arabia." />
     <meta property="og:image" content="/assets/og-image.png?v=2" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="preload" as="image" href="assets/basel.jpg?v=4" />
+    <link rel="preload" as="image" href="assets/basel-halftone.webp?v=1" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Instrument+Serif:ital@0;1&family=Schibsted+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="home.css?v=1" />
+    <link rel="stylesheet" href="home.css?v=3" />
   </head>
   <body class="h-body">
     <a class="h-skip" href="#h-main">Skip to content</a>
@@ -50,7 +50,8 @@
         <div class="h-figure-track" aria-hidden="true">
           <div class="h-figure">
             <div class="h-figure-img">
-              <img src="assets/basel.jpg?v=4" alt="" width="1200" height="1200" fetchpriority="high" />
+              <img class="h-figure-dots" src="assets/basel-halftone.webp?v=1" alt="" width="1200" height="1200" fetchpriority="high" />
+              <img class="h-figure-photo" src="assets/basel-cutout.webp?v=1" alt="" width="1200" height="1200" decoding="async" />
             </div>
             <div class="h-figure-shade"></div>
           </div>
@@ -60,7 +61,7 @@
           <span class="h-corner h-corner--bl h-label">Product Design · Fintech · Compliance · Maps · B2B</span>
           <span class="h-corner h-corner--r h-label">Portfolio — <span id="h-year">2026</span></span>
 
-          <h1 class="h-title h-in" id="h-title">Basel Hammami</h1>
+          <h1 class="h-sr" id="h-title">Basel Hammami</h1>
           <p class="h-bio h-in">
             Lead product designer with 5+ years of experience working across
             cultures, disciplines, and complexity.
@@ -111,16 +112,9 @@
 
       <!-- ── Act 3: work, scrolled sideways ── -->
       <section class="h-work" aria-labelledby="h-work-title">
+        <h2 class="h-sr" id="h-work-title">Case studies</h2>
         <div class="h-work-pin">
           <div class="h-work-track">
-
-            <div class="h-panel h-panel--intro">
-              <div class="h-panel-head">
-                <h2 class="h-h2" id="h-work-title">Case <em>studies</em></h2>
-                <p>04 — Fintech, compliance and maps</p>
-              </div>
-              <img class="h-panel-face" src="assets/basel.jpg?v=4" alt="" width="1200" height="1200" loading="lazy" decoding="async" />
-            </div>
 
             <!-- 01 · Rakbank CLM -->
             <article class="h-panel" aria-labelledby="w1">
@@ -238,6 +232,6 @@
       </section>
     </main>
 
-    <script src="home.js?v=1"></script>
+    <script src="home.js?v=2"></script>
   </body>
 </html>

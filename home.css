@@ -1,21 +1,25 @@
 /* ==========================================================================
    Home — a scroll story in three acts
-   1. Hero: the photo blends into a red page, handwritten name over it
-   2. Résumé: the photo stays pinned and zooms in while a timeline plays
+   1. Hero: a halftone portrait on off-white paper, handwritten name over it
+   2. Résumé: the portrait stays pinned and zooms in while a timeline plays
    3. Work: the page turns sideways into dark panels, one per case study
+   Colour: neutrals for every large area; red only for links, buttons and
+   highlights.
    ========================================================================== */
 
 :root {
   --red: #d4121c;
-  --red-hi: #df1720;
-  --red-lo: #c50f18;
+  --red-dk: #b30f18;
+  --paper: #f4f2ee;
+  --paper-2: #e9e6e0;
   --ink: #141313;
-  --ink-2: #1d1b1b;
+  --ink-2: #1c1b1a;
   --ink-line: rgba(255, 255, 255, 0.1);
-  --cream: #f6ecdc;
-  --white: #fff;
-  --soft: rgba(255, 255, 255, 0.72);
-  --faint: rgba(255, 255, 255, 0.5);
+  --line: rgba(20, 19, 19, 0.16);
+  --muted: #6b6661;
+  --on-ink: #f4f2ee;
+  --on-ink-soft: rgba(244, 242, 238, 0.72);
+  --on-ink-faint: rgba(244, 242, 238, 0.5);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --f-hand: "Caveat", "Segoe Print", cursive;
   --f-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
@@ -23,6 +27,8 @@
     "Segoe UI", Roboto, Arial, sans-serif;
   --f-mono: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
   --pad: clamp(1.25rem, 3vw, 2.5rem);
+  /* a paper-coloured halo keeps dark text readable over the dotted portrait */
+  --halo: 0 0 2px var(--paper), 0 0 14px var(--paper), 0 0 30px var(--paper);
 }
 
 *,
@@ -37,8 +43,8 @@ html {
 
 body.h-body {
   margin: 0;
-  background: var(--red);
-  color: var(--white);
+  background: var(--paper);
+  color: var(--ink);
   font-family: var(--f-sans);
   font-size: 16px;
   line-height: 1.5;
@@ -64,16 +70,26 @@ img {
   padding: 0.6rem 1rem;
   border-radius: 999px;
   background: var(--ink);
-  color: var(--white);
+  color: var(--on-ink);
 }
 .h-skip:focus {
   top: 1rem;
 }
 
 :focus-visible {
-  outline: 2px solid var(--cream);
+  outline: 2px solid var(--red);
   outline-offset: 3px;
   border-radius: 4px;
+}
+
+.h-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
 /* Small spaced-out caps used for labels everywhere */
@@ -91,7 +107,7 @@ img {
   inset: -50%;
   z-index: 60;
   pointer-events: none;
-  opacity: 0.12;
+  opacity: 0.1;
   mix-blend-mode: multiply;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.6 -0.35'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   animation: h-grain 1.2s steps(6) infinite;
@@ -116,6 +132,7 @@ img {
   gap: 1rem;
   padding: var(--pad);
   pointer-events: none;
+  transition: color 0.3s var(--ease);
 }
 .h-bar > * {
   pointer-events: auto;
@@ -130,7 +147,8 @@ img {
   letter-spacing: 0.04em;
 }
 .h-id-role {
-  color: var(--soft);
+  color: var(--muted);
+  transition: color 0.3s var(--ease);
 }
 .h-nav {
   display: flex;
@@ -146,26 +164,30 @@ img {
   border-radius: 999px;
   font-size: 0.8125rem;
   font-weight: 500;
-  background: rgba(20, 19, 19, 0.82);
-  color: var(--white);
-  backdrop-filter: blur(8px);
+  background: var(--ink);
+  color: var(--on-ink);
   transition: background-color 0.25s var(--ease), color 0.25s var(--ease),
-    transform 0.25s var(--ease);
+    box-shadow 0.25s var(--ease);
 }
 .h-chip:hover {
-  background: var(--cream);
-  color: var(--ink);
+  background: var(--red);
+  color: #fff;
 }
 .h-chip--ghost {
   background: transparent;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.h-chip--ghost:hover {
+  background: transparent;
+  color: var(--red);
+  box-shadow: inset 0 0 0 1px var(--red);
 }
 .h-lang {
   display: inline-flex;
   padding: 3px;
   border-radius: 999px;
-  background: rgba(20, 19, 19, 0.82);
-  backdrop-filter: blur(8px);
+  background: var(--ink);
 }
 .h-lang a {
   display: inline-flex;
@@ -175,14 +197,30 @@ img {
   border-radius: 999px;
   font-size: 0.75rem;
   font-weight: 600;
-  color: var(--faint);
+  color: var(--on-ink-faint);
   transition: color 0.2s var(--ease), background-color 0.2s var(--ease);
 }
 .h-lang a:hover {
-  color: var(--white);
+  color: var(--on-ink);
 }
 .h-lang a[aria-current="page"] {
-  background: var(--white);
+  background: var(--on-ink);
+  color: var(--ink);
+}
+
+/* Over the dark work section the bar switches to light text */
+.is-dark-bar .h-bar {
+  color: var(--on-ink);
+}
+.is-dark-bar .h-id-role {
+  color: var(--on-ink-faint);
+}
+.is-dark-bar .h-bar .h-chip--ghost {
+  color: var(--on-ink);
+  box-shadow: inset 0 0 0 1px rgba(244, 242, 238, 0.35);
+}
+.is-dark-bar .h-bar .h-chip:not(.h-chip--ghost):not(:hover) {
+  background: var(--on-ink);
   color: var(--ink);
 }
 
@@ -190,7 +228,7 @@ img {
 .h-corner {
   position: absolute;
   z-index: 5;
-  color: var(--soft);
+  color: var(--muted);
 }
 .h-corner--bl {
   left: var(--pad);
@@ -204,15 +242,15 @@ img {
 }
 
 /* ==========================================================================
-   Act 1 + 2 — Intro (hero + résumé share one pinned photo)
+   Act 1 + 2 — Intro (hero + résumé share one pinned portrait)
    ========================================================================== */
 
 .h-intro {
   position: relative;
-  background: radial-gradient(120% 90% at 50% 0%, var(--red-hi) 0%, var(--red) 45%, var(--red-lo) 100%);
+  background: radial-gradient(120% 90% at 50% 0%, #f8f7f4 0%, var(--paper) 50%, var(--paper-2) 100%);
 }
 
-/* The photo layer: pinned to the viewport for the whole intro */
+/* The portrait layer: pinned to the viewport for the whole intro */
 .h-figure-track {
   position: absolute;
   inset: 0;
@@ -237,25 +275,46 @@ img {
   transform: translateX(calc(-50% - var(--p) * 22vw)) translateY(calc(var(--p) * 18%))
     scale(calc(1 + var(--p) * 1.15));
   will-change: transform;
+  /* fade the shoulders where the photo is cut at its sides */
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
 }
 .h-figure-img img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  /* Soften the square edges so the red of the photo melts into the page */
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 24%, #000 76%, transparent 100%),
-    linear-gradient(180deg, transparent 0%, #000 22%);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(90deg, transparent 0%, #000 24%, #000 76%, transparent 100%),
-    linear-gradient(180deg, transparent 0%, #000 22%);
-  mask-composite: intersect;
-  filter: saturate(1.05) contrast(1.04);
+  transition: opacity 0.6s var(--ease), filter 0.6s var(--ease);
 }
-/* Darkens and tints the photo as it zooms, so the timeline stays legible */
+/* Hovering the portrait sharpens the dots into the real photo */
+.h-figure-photo {
+  opacity: 0;
+  filter: blur(6px);
+}
+.h-figure.is-sharp .h-figure-photo {
+  opacity: 1;
+  filter: none;
+}
+.h-figure.is-sharp .h-figure-dots {
+  opacity: 0;
+}
+/* In the hero, the bottom of the portrait dissolves into the paper so the
+   bio under the name stays readable; this lifts away as the zoom starts */
+.h-figure::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 42%;
+  background: linear-gradient(to top, var(--paper) 0%, rgba(244, 242, 238, 0.92) 38%, rgba(244, 242, 238, 0) 100%);
+  opacity: calc(1 - var(--p) * 1.6);
+  pointer-events: none;
+}
+/* Fades the portrait out behind the timeline as it zooms, so text stays legible */
 .h-figure-shade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, rgba(20, 8, 8, 0.15) 0%, rgba(30, 6, 8, 0.55) 55%, rgba(30, 6, 8, 0.72) 100%);
+  background: linear-gradient(90deg, rgba(244, 242, 238, 0) 0%, rgba(244, 242, 238, 0.55) 48%, rgba(244, 242, 238, 0.94) 66%, var(--paper) 100%);
   opacity: var(--p);
 }
 
@@ -271,6 +330,10 @@ img {
   min-height: 100svh;
   padding: 0 var(--pad) clamp(1.5rem, 5vh, 3rem);
   text-align: center;
+  pointer-events: none;
+}
+.h-hero a {
+  pointer-events: auto;
 }
 .h-title {
   margin: 0;
@@ -279,8 +342,8 @@ img {
   font-size: clamp(4rem, 11vw, 9.5rem);
   line-height: 0.85;
   letter-spacing: -0.01em;
-  color: var(--cream);
-  text-shadow: 0 6px 40px rgba(60, 0, 0, 0.35);
+  color: var(--ink);
+  text-shadow: var(--halo);
 }
 .h-bio {
   max-width: 34rem;
@@ -288,38 +351,22 @@ img {
   font-family: var(--f-serif);
   font-size: clamp(1.25rem, 2vw, 1.5rem);
   line-height: 1.35;
-  color: var(--white);
-  text-shadow: 0 2px 18px rgba(40, 0, 0, 0.5);
-}
-.h-tags {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.4rem;
-  margin: 1.25rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-.h-tags li {
-  padding: 0.3rem 0.75rem;
-  border-radius: 999px;
-  font-size: 0.75rem;
-  font-weight: 500;
-  background: rgba(20, 19, 19, 0.55);
-  backdrop-filter: blur(6px);
+  color: var(--ink);
+  text-shadow: var(--halo);
 }
 .h-scroll {
   display: grid;
   justify-items: center;
   gap: 0.6rem;
   margin-top: clamp(1.25rem, 4vh, 2.5rem);
-  color: var(--soft);
+  color: var(--ink);
+  text-shadow: var(--halo);
 }
 .h-scroll::after {
   content: "";
   width: 1px;
   height: 2.75rem;
-  background: linear-gradient(var(--white), transparent);
+  background: linear-gradient(var(--red), transparent);
   transform-origin: top;
   animation: h-drip 2.2s var(--ease) infinite;
 }
@@ -368,10 +415,7 @@ img {
   font-size: clamp(3rem, 6vw, 5rem);
   line-height: 1;
   letter-spacing: -0.01em;
-  color: var(--cream);
-}
-.h-h2 em {
-  font-style: italic;
+  color: var(--ink);
 }
 
 .h-timeline {
@@ -390,10 +434,10 @@ img {
   top: 0.6rem;
   bottom: 0;
   width: 1px;
-  background: rgba(255, 255, 255, 0.22);
+  background: var(--line);
 }
 .h-timeline::after {
-  background: var(--cream);
+  background: var(--red);
   transform-origin: top;
   transform: scaleY(var(--fill, 0));
 }
@@ -401,7 +445,7 @@ img {
   position: relative;
   min-height: 52vh;
   padding-left: 2.25rem;
-  opacity: 0.28;
+  opacity: 0.3;
   transform: translateY(12px);
   transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
 }
@@ -421,16 +465,16 @@ img {
   width: 11px;
   height: 11px;
   border-radius: 50%;
-  background: var(--red);
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.5);
+  background: var(--paper);
+  box-shadow: 0 0 0 1px rgba(20, 19, 19, 0.45);
   transition: background-color 0.4s var(--ease), box-shadow 0.4s var(--ease);
 }
 .h-step.is-on::before {
-  background: var(--cream);
-  box-shadow: 0 0 0 4px rgba(246, 236, 220, 0.25);
+  background: var(--red);
+  box-shadow: 0 0 0 4px rgba(212, 18, 28, 0.16);
 }
 .h-step-when {
-  color: var(--soft);
+  color: var(--muted);
 }
 .h-step-title {
   margin: 0.6rem 0 0.25rem;
@@ -442,7 +486,7 @@ img {
 .h-step-sub {
   margin: 0;
   font-size: 1.0625rem;
-  color: var(--soft);
+  color: var(--muted);
 }
 .h-step-links {
   display: flex;
@@ -460,12 +504,13 @@ img {
   padding: 0.4rem 0.9rem;
   border-radius: 999px;
   font-size: 0.875rem;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.4);
+  color: var(--red);
+  box-shadow: inset 0 0 0 1px rgba(212, 18, 28, 0.4);
   transition: background-color 0.25s var(--ease), color 0.25s var(--ease);
 }
 .h-step-links a:hover {
-  background: var(--cream);
-  color: var(--ink);
+  background: var(--red);
+  color: #fff;
 }
 
 /* ==========================================================================
@@ -475,6 +520,7 @@ img {
 .h-work {
   position: relative;
   background: var(--ink);
+  color: var(--on-ink);
 }
 .h-work-pin {
   position: sticky;
@@ -504,42 +550,12 @@ img {
   background: var(--ink-2);
 }
 
-/* The red intro panel that hands off from the résumé */
-.h-panel--intro {
-  width: min(38vw, 30rem);
-  background: var(--red-lo) !important;
-  border-right: 0;
-  overflow: hidden;
-}
-.h-panel--intro .h-h2 {
-  position: relative;
-  z-index: 1;
-}
-.h-panel--intro p {
-  position: relative;
-  z-index: 1;
-  max-width: 16rem;
-  margin: 1rem 0 0;
-  font-size: 1rem;
-  color: var(--soft);
-}
-.h-panel-face {
-  position: absolute;
-  left: -30%;
-  bottom: -8%;
-  width: 150%;
-  max-width: none;
-  -webkit-mask-image: radial-gradient(60% 60% at 50% 55%, #000 50%, transparent 100%);
-  mask-image: radial-gradient(60% 60% at 50% 55%, #000 50%, transparent 100%);
-  opacity: 0.9;
-}
-
 .h-panel-head {
   display: grid;
   gap: 0.5rem;
 }
 .h-panel-num {
-  color: var(--faint);
+  color: var(--red);
 }
 .h-panel-title {
   margin: 0;
@@ -550,7 +566,7 @@ img {
 }
 .h-panel-meta {
   font-size: 0.9375rem;
-  color: var(--faint);
+  color: var(--on-ink-faint);
   letter-spacing: 0.02em;
 }
 
@@ -567,7 +583,7 @@ img {
   font-family: var(--f-serif);
   font-size: clamp(1.5rem, 2.4vw, 2.125rem);
   line-height: 1.2;
-  color: var(--cream);
+  color: var(--on-ink);
 }
 .h-panel-tags {
   display: flex;
@@ -582,7 +598,7 @@ img {
   border-radius: 999px;
   font-size: 0.75rem;
   font-weight: 500;
-  color: var(--soft);
+  color: var(--on-ink-soft);
   box-shadow: inset 0 0 0 1px var(--ink-line);
 }
 
@@ -596,7 +612,7 @@ img {
   min-height: 0;
   border-radius: 1.25rem;
   overflow: hidden;
-  background: #262323;
+  background: #262524;
   transition: transform 0.6s var(--ease);
 }
 .h-shot img {
@@ -609,7 +625,7 @@ img {
   object-position: left top;
 }
 .h-shot--phone {
-  background: radial-gradient(80% 80% at 50% 40%, #3a2222 0%, #1f1c1c 100%);
+  background: radial-gradient(80% 80% at 50% 40%, #34312f 0%, #1e1d1c 100%);
 }
 .h-shot--phone img {
   width: auto;
@@ -644,21 +660,21 @@ img {
   border-radius: 999px;
   font-size: 0.9375rem;
   font-weight: 600;
-  background: var(--cream);
-  color: var(--ink);
+  background: var(--red);
+  color: #fff;
   transition: gap 0.25s var(--ease), background-color 0.25s var(--ease);
 }
 .h-open:hover {
   gap: 0.85rem;
-  background: var(--white);
+  background: var(--red-dk);
 }
 .h-open--ghost {
   background: transparent;
-  color: var(--white);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3);
+  color: var(--on-ink);
+  box-shadow: inset 0 0 0 1px rgba(244, 242, 238, 0.3);
 }
 .h-open--ghost:hover {
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(244, 242, 238, 0.08);
 }
 
 /* Progress bar under the sideways scroll */
@@ -669,14 +685,14 @@ img {
   width: min(18rem, 40vw);
   height: 2px;
   transform: translateX(-50%);
-  background: rgba(255, 255, 255, 0.15);
+  background: rgba(244, 242, 238, 0.15);
   border-radius: 2px;
   overflow: hidden;
 }
 .h-work-progress span {
   display: block;
   height: 100%;
-  background: var(--cream);
+  background: var(--red);
   transform-origin: left;
   transform: scaleX(var(--w, 0));
 }
@@ -684,7 +700,7 @@ img {
   position: absolute;
   right: var(--pad);
   bottom: clamp(0.75rem, 2.6vh, 1.5rem);
-  color: var(--faint);
+  color: var(--on-ink-faint);
   transition: opacity 0.4s var(--ease);
 }
 
@@ -699,7 +715,7 @@ img {
   min-height: 90vh;
   padding: 8rem var(--pad) 3rem;
   text-align: center;
-  background: radial-gradient(100% 80% at 50% 100%, var(--red-hi) 0%, var(--red) 50%, var(--red-lo) 100%);
+  background: radial-gradient(100% 80% at 50% 100%, #f8f7f4 0%, var(--paper) 50%, var(--paper-2) 100%);
   overflow: hidden;
 }
 .h-end-inner {
@@ -713,7 +729,7 @@ img {
   font-weight: 700;
   font-size: clamp(4rem, 12vw, 10rem);
   line-height: 0.85;
-  color: var(--cream);
+  color: var(--ink);
 }
 .h-end-links {
   display: flex;
@@ -729,9 +745,6 @@ img {
   padding: 0 1.25rem;
   font-size: 0.9375rem;
 }
-.h-end-langs {
-  color: var(--soft);
-}
 .h-foot {
   position: absolute;
   left: 0;
@@ -740,7 +753,7 @@ img {
   display: flex;
   justify-content: space-between;
   padding: 0 var(--pad);
-  color: var(--soft);
+  color: var(--muted);
 }
 
 /* Fade-up for anything marked [data-rise] */
@@ -772,15 +785,19 @@ img {
     position: absolute;
     inset: 0 0 -1.5rem;
     z-index: -1;
-    background: linear-gradient(rgba(20, 8, 8, 0.85), rgba(20, 8, 8, 0.55) 60%, transparent);
+    background: linear-gradient(var(--paper), rgba(244, 242, 238, 0.85) 60%, transparent);
     pointer-events: none;
+    transition: opacity 0.3s var(--ease);
+  }
+  .is-dark-bar .h-bar::before {
+    background: linear-gradient(var(--ink), rgba(20, 19, 19, 0.85) 60%, transparent);
   }
   .h-figure-img {
     width: min(135vw, 82svh);
     transform: translateX(-50%) translateY(calc(var(--p) * 10%)) scale(calc(1 + var(--p) * 0.6));
   }
   .h-figure-shade {
-    background: rgba(30, 6, 8, 0.7);
+    background: rgba(244, 242, 238, 0.86);
   }
   .h-resume {
     grid-template-columns: 1fr;
@@ -806,17 +823,13 @@ img {
     width: 100%;
     transform: none !important;
   }
-  .h-panel,
-  .h-panel--intro {
+  .h-panel {
     width: 100%;
     height: auto;
     min-height: 0;
     padding: 4rem var(--pad);
     border-right: 0;
     border-bottom: 1px solid var(--ink-line);
-  }
-  .h-panel--intro {
-    min-height: 60vh;
   }
   .h-panel-body {
     grid-template-columns: 1fr;

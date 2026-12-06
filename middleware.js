@@ -31,6 +31,8 @@ const PUBLIC_PATHS = new Set([
   "/script.js",
   "/agentation.js",
   "/assets/basel.jpg",
+  "/assets/basel-halftone.webp",
+  "/assets/basel-cutout.webp",
   "/assets/basel-hammami-cv.pdf",
   // Share image, so link previews render for logged-out crawlers.
   "/assets/og-image.png",
