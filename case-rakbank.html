@@ -42,13 +42,13 @@
 
       <div class="n-stack">
 
-        <!-- ── Hero ── -->
+        <!-- ── 1 · Hero: the outcome first ── -->
         <div class="n-card n-hero n-hero--photo n-rise" data-reveal>
           <div class="n-hero-copy">
             <img src="assets/rakbank-logo-full-new.png" class="n-hero-logo n-up" alt="Rakbank" width="2047" height="313" />
             <h1 class="n-hero-title n-up">Designing for certainty</h1>
             <p class="n-hero-desc n-up">
-              A deep dive into the audit trail I designed for Rakbank's compliance platform.
+              I designed an audit trail that records why every compliance decision was made, at the moment it's made. Preparing for an audit went from days of digging to opening one panel.
             </p>
             <div class="n-hero-tags n-up">
               <span class="n-hero-tag">Senior Product Designer</span>
@@ -62,65 +62,96 @@
           </figure>
         </div>
 
-        <!-- ── Scale band ── -->
-        <div class="n-card n-stats n-rise" data-reveal>
-          <div class="n-stat n-up">
-            <span class="n-stat-num" data-count="100" data-suffix="+">100+</span>
-            <span class="n-stat-label">Compliance reviewers</span>
+        <!-- ── 1 · My role and the scale ── -->
+        <div class="n-grid-2">
+          <div class="n-card n-rise" data-reveal>
+            <p class="n-eyebrow n-up">My role</p>
+            <h2 class="n-title n-up">I own the UX for CLM, end to end</h2>
+            <p class="n-up">CLM is Rakbank's platform for onboarding, KYC checks and ongoing due diligence, for retail and corporate clients. I design it from first sketch to shipped screen.</p>
+            <p class="n-up">I worked directly with the compliance, legal and risk teams, so every design decision also held up against Central Bank of UAE rules.</p>
           </div>
-          <div class="n-stat n-up">
-            <span class="n-stat-num n-stat-static">3&nbsp;→&nbsp;1</span>
-            <span class="n-stat-label">Systems brought together</span>
-          </div>
-          <div class="n-stat n-up">
-            <span class="n-stat-num n-stat-static">5+</span>
-            <span class="n-stat-label">Roles, one shared system</span>
+          <div class="n-card n-stats n-rise" data-reveal>
+            <div class="n-stat n-up">
+              <span class="n-stat-num" data-count="100" data-suffix="+">100+</span>
+              <span class="n-stat-label">Compliance reviewers</span>
+            </div>
+            <div class="n-stat n-up">
+              <span class="n-stat-num n-stat-static">3&nbsp;→&nbsp;1</span>
+              <span class="n-stat-label">Systems brought together</span>
+            </div>
+            <div class="n-stat n-up">
+              <span class="n-stat-num n-stat-static">5+</span>
+              <span class="n-stat-label">Roles, one shared system</span>
+            </div>
           </div>
         </div>
 
-        <!-- ── Why ── -->
+        <!-- ── 2 · The problem ── -->
         <div class="n-card n-rise" data-reveal>
-          <p class="n-eyebrow n-up">Why</p>
+          <p class="n-eyebrow n-up">The problem</p>
           <h2 class="n-title n-up">The hardest part of an audit was remembering</h2>
-          <p class="n-up">CLM is where Rakbank's compliance reviews happen. Before it, the work lived in four places: the core banking system, the process engine, inboxes, and spreadsheets. Reviews got done. But when auditors asked why a decision was made, someone had to piece the answer together by hand. That could take days.</p>
-          <p class="n-up">When I sat down with reviewers, I expected them to ask for speed. They didn't. Every conversation came back to the same fear: approving something they shouldn't have.</p>
+          <p class="n-up">Before CLM, a compliance review lived in four places: the core banking system, the process engine, inboxes and spreadsheets. Reviews got done. But when auditors asked <em>why</em> a decision was made, someone had to piece the answer together by hand. That could take days.</p>
+          <p class="n-up">This wasn't just slow. Every gap in that story was a regulatory risk for the bank, and a personal one for the reviewer who signed off.</p>
         </div>
 
-        <!-- ── The feature · writing ── -->
+        <!-- ── 3 · What I learned ── -->
         <div class="n-card n-rise" data-reveal>
-          <p class="n-eyebrow n-up">The feature</p>
-          <h2 class="n-title n-up">A record that writes itself as you work</h2>
-          <p class="n-up">The audit trail is the answer to that fear. It captures the reasoning behind a decision at the moment it's made, not weeks later when someone asks.</p>
-          <p class="n-up">The obvious approach was to log everything silently. But a log tells you what happened, not why. The other extreme, asking people to justify every click, buries the record in noise. So I put the questions only where the decisions are: when someone routes a case, changes a risk score, or triggers a consequence, the panel asks for a short reason before it lets them through. Everything else records itself quietly in the background.</p>
+          <p class="n-eyebrow n-up">What I learned</p>
+          <h2 class="n-title n-up">Reviewers didn't want speed. They wanted to be sure.</h2>
+          <p class="n-up">I went into the interviews expecting reviewers to ask for a faster tool. They didn't. Every conversation came back to the same fear: approving something they shouldn't have. Three things kept coming up:</p>
+          <ul class="n-dot-list">
+            <li class="n-up"><strong>Speed fights correctness.</strong> Pushing people to go faster is how mistakes get made.</li>
+            <li class="n-up"><strong>Handoffs are the risk.</strong> The danger sits where a case moves from one person to the next.</li>
+            <li class="n-up"><strong>The trail is protection.</strong> A clear record protects the reviewer, not only the bank.</li>
+          </ul>
+        </div>
+
+        <div class="n-card n-moment n-rise" data-reveal>
+          <p class="n-moment-quote n-up">“Confidence, not speed, is the metric that matters.”</p>
+          <p class="n-moment-cite n-up">The takeaway from reviewer interviews</p>
+        </div>
+
+        <!-- ── 4 · Decision 1 ── -->
+        <div class="n-card n-rise" data-reveal>
+          <p class="n-eyebrow n-up">Decision 1</p>
+          <h2 class="n-title n-up">Ask for a reason only where it matters</h2>
+          <p class="n-up">There were two obvious options, and both were wrong. Logging everything silently tells you <em>what</em> happened, but never <em>why</em>. Asking people to justify every click buries the record in noise, and reviewers start typing anything just to move on.</p>
+          <p class="n-up">So I put the questions only where the decisions are. When someone routes a case, changes a risk score or triggers a consequence, the panel asks for a short reason before it lets them through. Everything else records itself in the background.</p>
           <div class="n-img-block n-img-block--flush n-img-block--ring n-up">
             <img src="assets/clm-case-panel.webp" alt="The case decision panel: routing history and the point where a short reason is required before submitting" width="2880" height="1982" loading="lazy" decoding="async" />
           </div>
         </div>
 
-        <!-- ── The feature · reading ── -->
+        <!-- ── 4 · Decision 2 ── -->
         <div class="n-card n-rise" data-reveal>
-          <p class="n-eyebrow n-up">The feature</p>
-          <h2 class="n-title n-up">Three days, 31 events, one story</h2>
-          <p class="n-up">Here's a real case, replayed. A periodic review kicks off, the system emails the customer, they log in, fix their details, upload documents. A reviewer picks it up, hands it to business controls, compliance raises the risk, and a senior officer signs off. All of it lands on one timeline.</p>
-          <p class="n-up">The colour on the edge tells you who acted before you read a word: grey for the system, blue for the bank, yellow for the customer. Need just the customer's side of the story? That's one filter.</p>
+          <p class="n-eyebrow n-up">Decision 2</p>
+          <h2 class="n-title n-up">Show who acted before anyone reads a word</h2>
+          <p class="n-up">A single case can run for days and pass through many hands. In this real example, 31 events over three days: the system starts a periodic review and emails the customer, the customer updates their details and uploads documents, a reviewer hands it to business controls, compliance raises the risk, and a senior officer signs off.</p>
+          <p class="n-up">Since handoffs are where the risk is, the timeline makes them easy to spot. A colour on the edge of each event shows who acted: grey for the system, blue for the bank, yellow for the customer. One filter shows just the customer's side of the story.</p>
           <div class="n-img-block n-img-block--flush n-img-block--ring n-up">
             <img src="assets/clm-audit-timeline.webp" alt="The full audit trail timeline: 31 events across three days, from trigger identified to case closed, colour-coded by actor" width="2879" height="1790" loading="lazy" decoding="async" />
           </div>
-          <p class="n-up">Open any event and you get the same four answers: who did it, what the case looked like at that exact moment, what changed, and the reason they gave. That snapshot of the moment is what auditors care about most, not what the case looks like now, but what the reviewer could see when they made the call.</p>
+        </div>
+
+        <!-- ── 4 · Decision 3 ── -->
+        <div class="n-card n-rise" data-reveal>
+          <p class="n-eyebrow n-up">Decision 3</p>
+          <h2 class="n-title n-up">Save the moment, not just the change</h2>
+          <p class="n-up">Auditors don't ask what a case looks like today. They ask what the reviewer could see when they made the call. So every event answers the same four questions: who did it, what the case looked like at that exact moment, what changed, and the reason they gave.</p>
           <div class="n-img-block n-img-block--flush n-img-block--ring n-up">
             <img src="assets/clm-audit-approve.webp" alt="An event opened: a case approval by a named compliance officer, with the state at that moment, what changed, and the reason given" width="2879" height="2199" loading="lazy" decoding="async" />
           </div>
-          <p class="n-up">The heavier the decision, the richer the record. Here the officer raises the risk score from 2.85 to 4.35. The event keeps the old score, the new one, the tier jump from low to high, and why it happened.</p>
+          <p class="n-up">The heavier the decision, the richer the record. When an officer raises a risk score from 2.85 to 4.35, the event keeps the old score, the new one, the jump from low to high risk, and why it happened.</p>
           <div class="n-img-block n-img-block--flush n-img-block--ring n-up">
             <img src="assets/clm-audit-risk.webp" alt="A risk score update event: old score 2.85, new score 4.35, risk tier escalated from low to high, with the remark explaining the escalation" width="2880" height="2200" loading="lazy" decoding="async" />
           </div>
         </div>
 
-        <!-- ── The feature · everything ── -->
+        <!-- ── 4 · Decision 4 ── -->
         <div class="n-card n-rise" data-reveal>
-          <p class="n-eyebrow n-up">The feature</p>
-          <h2 class="n-title n-up">Everything leaves a trace, even the failures</h2>
-          <p class="n-up">A case isn't shaped only by reviewers. The system moves it between queues. Outreach emails fail and get retried. The customer edits their own profile through the portal. The trail records all of it the same way, because to an auditor, a failed email matters as much as an approval.</p>
+          <p class="n-eyebrow n-up">Decision 4</p>
+          <h2 class="n-title n-up">Record the system and the customer too</h2>
+          <p class="n-up">Reviewers aren't the only ones who shape a case. The system moves it between queues, outreach emails fail and get retried, and customers edit their own profile through the portal. The trail records all of it the same way, because to an auditor a failed email matters as much as an approval.</p>
           <div class="n-img-pair n-up">
             <div class="n-img-block n-img-block--flush">
               <img src="assets/clm-audit-queue.webp" alt="A system event: the case moved between queues automatically, with the state before and after" width="2879" height="2199" loading="lazy" decoding="async" />
@@ -129,30 +160,61 @@
               <img src="assets/clm-audit-exception.webp" alt="A failure event: an outreach email that didn't deliver, with the SMTP error and the automatic retry it was queued for" width="2879" height="2199" loading="lazy" decoding="async" />
             </div>
           </div>
-          <p class="n-up">When the customer updates their details, the trail shows every field, before and after, with the ones that matter for risk flagged.</p>
+          <p class="n-up">When a customer updates their details, the trail shows every field before and after, and flags the ones that matter for risk.</p>
           <div class="n-img-block n-img-block--flush n-img-block--ring n-up">
             <img src="assets/clm-audit-details.webp" alt="A customer event: profile details updated through the portal, with a before-and-after view of the changed fields" width="2879" height="2199" loading="lazy" decoding="async" />
           </div>
         </div>
 
-        <!-- ── What changed ── -->
+        <!-- ── 5 · Results ── -->
         <div class="n-card n-rise" data-reveal>
-          <p class="n-eyebrow n-up">What changed</p>
+          <p class="n-eyebrow n-up">The result</p>
           <h2 class="n-title n-up">Audits stopped being archaeology</h2>
-          <p class="n-up"><strong>Audit preparation went from days of digging to opening a panel.</strong> Because the record is built while the work happens, not assembled after the fact, it's the one version of events everyone trusts: reviewers, team leads, and the auditors they answer to.</p>
+          <p class="n-up"><strong>Audit preparation went from days of digging to opening one panel.</strong></p>
+          <p class="n-up">Because the record is built while the work happens, not pieced together afterwards, it's the one version of events everyone trusts: reviewers, team leads, and the auditors they answer to. And reviewers get what they asked for: proof that they made the right call.</p>
         </div>
 
-        <!-- ── The pitch ── -->
+        <!-- ── 6 · What's next ── -->
+        <div class="n-card n-rise" data-reveal>
+          <p class="n-eyebrow n-up">What's next</p>
+          <h2 class="n-title n-up">From a record of decisions to help making them</h2>
+          <p class="n-up">The audit trail is part of the foundation. The roadmap I pitched to leadership builds on it in three steps:</p>
+          <ol class="n-timeline">
+            <li class="n-tl-item n-up">
+              <span class="n-tl-dot"></span>
+              <div>
+                <h4>Now: foundation</h4>
+                <p>One workspace where every customer decision lives and lasts, with a full record of who did what, when and why.</p>
+              </div>
+            </li>
+            <li class="n-tl-item n-up">
+              <span class="n-tl-dot"></span>
+              <div>
+                <h4>Next: proactive</h4>
+                <p>Reviews that start themselves, clear next steps and warnings on key decisions, so the right call is the easy one.</p>
+              </div>
+            </li>
+            <li class="n-tl-item n-up">
+              <span class="n-tl-dot"></span>
+              <div>
+                <h4>Later: intelligent</h4>
+                <p>Predicting which cases need attention first, and an AI assistant to support reviewers.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <!-- ── 7 · The pitch ── -->
         <div class="n-card n-cta n-rise" data-reveal>
           <h2 class="n-title n-up">Why CLM matters to the bank</h2>
           <p class="n-up">The strategy pitch I gave to R&amp;D leadership on where CLM fits in the bank, and where it goes next.</p>
           <a href="presentation-clm.html" class="n-pill n-up">See the slides <span aria-hidden="true">→</span></a>
         </div>
 
-        <!-- ── Closing CTA ── -->
+        <!-- ── 7 · Closing CTA ── -->
         <div class="n-card n-cta n-rise" data-reveal>
           <h2 class="n-title n-up">Want to talk through the details?</h2>
-          <p class="n-up">Happy to walk through the decisions, the research, and what didn't make the cut.</p>
+          <p class="n-up">Happy to walk through the research, the trade-offs, and the decisions behind each screen.</p>
           <a href="https://www.linkedin.com/in/basel-hammami-706521155/" target="_blank" rel="noopener" class="n-pill n-up">Get in touch <span aria-hidden="true">↗</span></a>
         </div>
 
