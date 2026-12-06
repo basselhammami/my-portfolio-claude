@@ -73,8 +73,8 @@ body.n-bg .brand:has(.brand-face) {
 }
 /* tiny dotted portrait, same halftone style as the home page */
 .brand-face {
-  width: 2rem;
-  height: 2rem;
+  width: 2.375rem;
+  height: 2.375rem;
   flex: none;
   border-radius: 50%;
   background: var(--t-grey);
