@@ -240,6 +240,11 @@ img {
   transform: translateY(-50%);
 }
 
+/* Fraunces has no Cyrillic, so Russian pages use Literata for headings */
+html[lang="ru"] {
+  --f-serif: "Literata", Georgia, "Times New Roman", serif;
+}
+
 /* ==========================================================================
    Act 1 + 2 — Intro (hero + résumé share one pinned portrait)
    ========================================================================== */

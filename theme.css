@@ -24,6 +24,11 @@
   --border: var(--t-line);
 }
 
+/* Fraunces has no Cyrillic, so Russian pages use Literata for headings */
+html[lang="ru"] {
+  --t-serif: "Literata", Georgia, "Times New Roman", serif;
+}
+
 body.n-bg {
   background: var(--t-paper);
   color: var(--t-ink);
