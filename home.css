@@ -838,11 +838,28 @@ html[lang="ru"] {
     background: linear-gradient(var(--ink), rgba(20, 19, 19, 0.85) 60%, transparent);
   }
   .h-figure-img {
-    width: min(135vw, 82svh);
+    /* small enough that the head starts below the bio */
+    width: min(118vw, calc((100svh - 14rem) * 1.05));
     transform: translateX(-50%) translateY(calc(var(--p) * 6%)) scale(calc(1 + var(--p) * 0.3));
   }
   .h-figure-shade {
     background: rgba(244, 242, 238, 0.86);
+  }
+  .h-id-role {
+    letter-spacing: 0.16em;
+  }
+  /* bio sits in the empty space under the name, clear of the face */
+  .h-bio {
+    position: absolute;
+    top: calc(var(--pad) + 5.75rem);
+    left: var(--pad);
+    right: var(--pad);
+    max-width: 22rem;
+    margin: 0;
+    font-size: 1.125rem;
+    line-height: 1.35;
+    text-align: left;
+    text-shadow: none;
   }
   .h-resume {
     grid-template-columns: 1fr;
