@@ -903,3 +903,8 @@ html[lang="ru"] {
     transition: none;
   }
 }
+
+/* a step with only a label and links (Social links) */
+.h-step-when + .h-step-links {
+  margin-top: 0.9rem;
+}
