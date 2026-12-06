@@ -66,6 +66,24 @@ body.n-bg .brand {
   line-height: 1;
   color: var(--t-ink);
 }
+body.n-bg .brand:has(.brand-face) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+/* tiny dotted portrait, same halftone style as the home page */
+.brand-face {
+  width: 2rem;
+  height: 2rem;
+  flex: none;
+  border-radius: 50%;
+  background: var(--t-grey);
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+body.n-bg .brand:hover .brand-face {
+  transform: rotate(-8deg) scale(1.06);
+}
 body.n-bg .nav-link {
   color: var(--t-ink);
 }

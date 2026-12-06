@@ -25,6 +25,7 @@
   var track = document.querySelector(".h-work-track");
   var bar = document.querySelector(".h-work-progress");
   var hint = document.querySelector(".h-work-hint");
+  var cue = document.querySelector(".h-scroll");
 
   function clamp(v, a, b) {
     return Math.min(b, Math.max(a, v));
@@ -49,6 +50,9 @@
   function frame() {
     ticking = false;
     var vh = window.innerHeight;
+
+    // The "Scroll" cue goes away as soon as you start scrolling
+    if (cue) cue.classList.toggle("is-gone", window.scrollY > 10);
 
     // Photo: 0 while the hero is on screen, 1 once the résumé is under way
     if (intro && figure && hero) {

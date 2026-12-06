@@ -390,6 +390,13 @@ html[lang="ru"] {
   transform-origin: top;
   animation: h-drip 2.2s var(--ease) infinite;
 }
+.h-scroll.is-gone {
+  animation: none;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity 0.35s var(--ease), transform 0.35s var(--ease);
+  pointer-events: none;
+}
 @keyframes h-drip {
   0% { transform: scaleY(0); opacity: 1; }
   60% { transform: scaleY(1); opacity: 1; }

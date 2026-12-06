@@ -33,6 +33,7 @@ const PUBLIC_PATHS = new Set([
   "/assets/basel.jpg",
   "/assets/basel-halftone.webp",
   "/assets/basel-cutout.webp",
+  "/assets/basel-mini.webp",
   "/assets/basel-hammami-cv.pdf",
   // Share image, so link previews render for logged-out crawlers.
   "/assets/og-image.png",
