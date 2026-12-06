@@ -242,11 +242,14 @@ body.n-bg .back-link:hover {
   box-shadow: 0 0 0 1px var(--t-line);
 }
 
-/* ── Screenshots: no extra mat, the images bring their own backdrop ── */
+/* ── Screenshot backdrops: light neutral grey ── */
 .n-img-block {
-  background-color: transparent;
-  border: none;
-  padding: 0;
+  background-color: #e8e6e2;
+}
+/* Balady+: match the grey baked into the screenshots so they blend in */
+.n-balady .n-img-block {
+  background-color: rgb(222, 222, 226);
+  border-color: rgb(222, 222, 226);
 }
 
 /* ── Closing call to action: dark panel, red button ── */
