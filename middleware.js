@@ -23,6 +23,8 @@ const PUBLIC_PATHS = new Set([
   "/index.html",
   "/index-ru.html",
   "/login.html",
+  "/home.css",
+  "/home.js",
   "/canvas.css",
   "/canvas.js",
   "/styles.css",

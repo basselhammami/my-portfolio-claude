@@ -4,6 +4,7 @@
     <script>document.documentElement.classList.replace("no-js", "js");</script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#d4121c" />
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=5" />
     <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png?v=5" />
     <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=5" />
@@ -15,271 +16,228 @@
     <meta property="og:description" content="Lead product designer. Compliance and payments platforms at Rakbank, and government maps used by millions across Saudi Arabia." />
     <meta property="og:image" content="/assets/og-image.png?v=2" />
     <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" as="image" href="assets/basel.jpg?v=4" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Instrument+Serif:ital@0;1&family=Schibsted+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="canvas.css?v=17" />
+    <link rel="stylesheet" href="home.css?v=1" />
   </head>
-  <body class="cv-body">
-    <a class="cv-skip" href="#cv-content">Skip to content</a>
+  <body class="h-body">
+    <a class="h-skip" href="#h-main">Skip to content</a>
+    <div class="h-grain" aria-hidden="true"></div>
 
-    <header class="cv-bar">
-      <span class="cv-bar-name">Basel Hammami</span>
-      <nav class="cv-bar-nav" aria-label="Primary">
-        <a href="assets/basel-hammami-cv.pdf?v=2" target="_blank" rel="noopener">CV</a>
-        <a class="cv-bar-contact" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=basselhammami@gmail.com&amp;su=Portfolio%20inquiry" target="_blank" rel="noopener">Get in touch</a>
-        <span class="cv-lang" role="group" aria-label="Language">
-          <a class="cv-lang-opt is-active" href="index.html" aria-current="page">EN</a>
-          <a class="cv-lang-opt" href="index-ru.html" lang="ru">РУ</a>
+    <header class="h-bar">
+      <a class="h-id" href="#top">
+        <span class="h-id-name">Basel Hammami</span>
+        <span class="h-id-role h-label">Lead Product Designer</span>
+      </a>
+      <nav class="h-nav" aria-label="Primary">
+        <a class="h-chip h-chip--ghost h-chip--hide-sm" href="assets/basel-hammami-cv.pdf?v=2" target="_blank" rel="noopener">CV</a>
+        <a class="h-chip h-chip--hide-sm" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=basselhammami@gmail.com&amp;su=Portfolio%20inquiry" target="_blank" rel="noopener">Get in touch</a>
+        <span class="h-lang" role="group" aria-label="Language">
+          <a href="index.html" aria-current="page">EN</a>
+          <a href="index-ru.html" lang="ru">РУ</a>
         </span>
       </nav>
     </header>
 
-    <main class="cv-stage" id="stage">
-      <div class="cv-world" id="world">
-        <svg class="cv-wires" id="wires" aria-hidden="true" focusable="false"></svg>
-
-        <div class="cv-nodes" id="cv-content">
-
-          <div class="cv-side">
-            <!-- ── Persona (hub) ── -->
-            <article class="cv-card cv-card--persona" id="node-persona" data-node="persona" style="--x: 560px; --y: 360px; --w: 400px">
-              <header class="cv-card-head">
-                <span class="cv-card-kind">
-                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-                  Persona
-                </span>
-              </header>
-              <div class="cv-card-body">
-                <div class="cv-persona-top">
-                  <img class="cv-avatar" src="assets/basel.jpg?v=4" alt="Basel Hammami" width="1200" height="1200" />
-                  <div>
-                    <h1 class="cv-persona-name">Basel Hammami</h1>
-                  </div>
-                </div>
-                <p class="cv-persona-bio">
-                  Lead product designer with 5+ years of experience working across
-                  cultures, disciplines, and complexity.
-                </p>
-                <ul class="cv-pills" aria-label="Focus areas">
-                  <li>Product Design</li>
-                  <li>Fintech</li>
-                  <li>Compliance</li>
-                  <li>Maps</li>
-                  <li>B2B</li>
-                </ul>
-                <div class="cv-persona-cta">
-                  <a class="cv-btn cv-btn--primary" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=basselhammami@gmail.com&amp;su=Portfolio%20inquiry" target="_blank" rel="noopener">Get in touch</a>
-                  <a class="cv-btn" href="assets/basel-hammami-cv.pdf?v=2" target="_blank" rel="noopener">
-                    Download CV
-                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                  </a>
-                </div>
-              </div>
-            </article>
-
-            <!-- ── Contacts ── -->
-            <article class="cv-card" id="node-contacts" data-node="contacts" data-link-to="persona" style="--x: 120px; --y: 300px; --w: 320px">
-              <header class="cv-card-head">
-                <span class="cv-card-kind">
-                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M4 9h16"/></svg>
-                  Contacts
-                </span>
-              </header>
-              <div class="cv-card-body">
-                <ul class="cv-links">
-                  <li><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=basselhammami@gmail.com&amp;su=Portfolio%20inquiry" target="_blank" rel="noopener">Email<span class="cv-ext" aria-hidden="true">↗</span></a></li>
-                  <li><a href="https://www.linkedin.com/in/basel-hammami-706521155/" target="_blank" rel="noopener">LinkedIn<span class="cv-ext" aria-hidden="true">↗</span></a></li>
-                </ul>
-              </div>
-            </article>
-
-            <!-- ── Languages ── -->
-            <article class="cv-card" id="node-languages" data-node="languages" data-link-to="persona" style="--x: 120px; --y: 560px; --w: 320px">
-              <header class="cv-card-head">
-                <span class="cv-card-kind">
-                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18"/></svg>
-                  Languages
-                </span>
-              </header>
-              <div class="cv-card-body">
-                <ul class="cv-rows">
-                  <li><span>English</span></li>
-                  <li><span>Arabic</span></li>
-                  <li><span>Russian</span></li>
-                </ul>
-              </div>
-            </article>
-
-            <!-- ── Experience ── -->
-            <article class="cv-card" id="node-experience" data-node="experience" data-link-to="persona" style="--x: 120px; --y: 800px; --w: 340px">
-              <header class="cv-card-head">
-                <span class="cv-card-kind">
-                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
-                  Experience
-                </span>
-              </header>
-              <div class="cv-card-body">
-                <ol class="cv-exp">
-                  <li>
-                    <span class="cv-exp-years">2024 — Now</span>
-                    <span class="cv-exp-role">Senior Product Designer</span>
-                    <span class="cv-exp-org">Rakbank</span>
-                  </li>
-                  <li>
-                    <span class="cv-exp-years">2023 — 2024</span>
-                    <span class="cv-exp-role">Product Designer</span>
-                    <span class="cv-exp-org">Balady App</span>
-                  </li>
-                  <li>
-                    <span class="cv-exp-years">2021 — 2023</span>
-                    <span class="cv-exp-role">Product Designer</span>
-                    <span class="cv-exp-org">Maids.cc</span>
-                  </li>
-                </ol>
-              </div>
-            </article>
+    <main id="h-main">
+      <!-- ── Act 1 + 2: hero and résumé share one pinned photo ── -->
+      <div class="h-intro" id="top">
+        <div class="h-figure-track" aria-hidden="true">
+          <div class="h-figure">
+            <div class="h-figure-img">
+              <img src="assets/basel.jpg?v=4" alt="" width="1200" height="1200" fetchpriority="high" />
+            </div>
+            <div class="h-figure-shade"></div>
           </div>
-
-          <div class="cv-cases">
-            <!-- ── Case · Rakbank CLM ── -->
-            <article class="cv-card cv-card--case" id="node-rakbank" data-node="rakbank" data-link-to="persona" style="--x: 1090px; --y: 60px; --w: 410px">
-              <header class="cv-card-head">
-                <span class="cv-card-kind">
-                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
-                  Case study
-                </span>
-                <span class="cv-card-meta">2024</span>
-              </header>
-              <a class="cv-case-link" href="case-rakbank.html">
-                <span class="cv-case-shot cv-case-shot--wide cv-shot--clm">
-                  <img src="assets/clm-audit-timeline.webp" alt="" width="2879" height="1790" loading="lazy" decoding="async" />
-                  <img class="cv-case-alt cv-case-alt--bottom" src="assets/rakbank-wordmark.webp" alt="" width="1080" height="1440" loading="lazy" decoding="async" />
-                </span>
-                <span class="cv-card-body">
-                  <span class="cv-case-title">Designing for certainty</span>
-                  <span class="cv-case-outcome">The audit trail that lets Rakbank prove why every compliance decision was made</span>
-                  <span class="cv-pills cv-pills--static">
-                    <span>Product Design</span><span>Rakbank</span><span>Compliance</span><span>KYC</span>
-                  </span>
-                  <span class="cv-case-actions">
-                    <span class="cv-case-open">Open<span aria-hidden="true">→</span></span>
-                    <span class="cv-case-open cv-case-open--alt" role="link" tabindex="0" data-href="presentation-clm.html" data-title="Why CLM matters to the bank">Check CLM presentation<span aria-hidden="true">→</span></span>
-                  </span>
-                </span>
-              </a>
-            </article>
-
-
-            <!-- ── Case · Transfer Tracking ── -->
-            <article class="cv-card cv-card--case" id="node-mtmx" data-node="mtmx" data-link-to="persona" style="--x: 1090px; --y: 700px; --w: 410px">
-              <header class="cv-card-head">
-                <span class="cv-card-kind">
-                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
-                  Case study
-                </span>
-                <span class="cv-card-meta">2025</span>
-              </header>
-              <a class="cv-case-link" href="case-mtmx.html">
-                <span class="cv-case-shot cv-case-shot--device cv-shot--mtmx">
-                  <img src="assets/mtmx-card-v2.webp" alt="" width="863" height="1771" loading="lazy" decoding="async" />
-                  <img class="cv-case-alt" src="assets/rakbank-cards.webp" alt="" width="1080" height="1440" loading="lazy" decoding="async" />
-                </span>
-                <span class="cv-card-body">
-                  <span class="cv-case-title">Transfer Tracking</span>
-                  <span class="cv-case-outcome">Turned the SWIFT MT→MX migration into live, step-level tracking for international transfers</span>
-                  <span class="cv-pills cv-pills--static">
-                    <span>Product Management</span><span>Rakbank</span><span>Payments</span><span>SWIFT</span>
-                  </span>
-                  <span class="cv-case-open">Open<span aria-hidden="true">→</span></span>
-                </span>
-              </a>
-            </article>
-
-            <!-- ── Case · Balady+ Maps ── -->
-            <article class="cv-card cv-card--case" id="node-balady" data-node="balady" data-link-to="persona" style="--x: 1580px; --y: 500px; --w: 410px">
-              <header class="cv-card-head">
-                <span class="cv-card-kind">
-                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
-                  Case study
-                </span>
-                <span class="cv-card-meta">2024</span>
-              </header>
-              <a class="cv-case-link" href="case-balady.html">
-                <span class="cv-case-shot cv-case-shot--device cv-shot--balady">
-                  <img src="assets/balady-card.webp" alt="" width="863" height="1771" loading="lazy" decoding="async" />
-                </span>
-                <span class="cv-card-body">
-                  <span class="cv-case-title">Balady+ Maps</span>
-                  <span class="cv-case-outcome">Reimagined a government map for effortless parking and free-roam exploration</span>
-                  <span class="cv-pills cv-pills--static">
-                    <span>Product Design</span><span>Mobility</span><span>Maps</span><span>iOS</span>
-                  </span>
-                  <span class="cv-case-open">Open<span aria-hidden="true">→</span></span>
-                </span>
-              </a>
-            </article>
-
-            <!-- ── Case · Kafu ── -->
-            <article class="cv-card cv-card--case" id="node-kafu" data-node="kafu" data-link-to="persona" style="--x: 1580px; --y: 1140px; --w: 410px">
-              <header class="cv-card-head">
-                <span class="cv-card-kind">
-                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
-                  Case study
-                </span>
-                <span class="cv-card-meta">2025</span>
-              </header>
-              <a class="cv-case-link" href="case-kafu.html">
-                <span class="cv-case-shot cv-case-shot--device cv-shot--kafu">
-                  <img src="assets/kafu-hero-2.webp" alt="" width="812" height="1668" loading="lazy" decoding="async" />
-                </span>
-                <span class="cv-card-body">
-                  <span class="cv-case-title">Budgeting in Kafu</span>
-                  <span class="cv-case-outcome">A budgeting concept that flags overspending early enough to course-correct</span>
-                  <span class="cv-pills cv-pills--static">
-                    <span>Product Design</span><span>Fintech</span><span>Banking</span><span>iOS</span>
-                  </span>
-                  <span class="cv-case-open">Open<span aria-hidden="true">→</span></span>
-                </span>
-              </a>
-            </article>
-          </div>
-
         </div>
+
+        <section class="h-hero" aria-labelledby="h-title">
+          <span class="h-corner h-corner--bl h-label">Product Design · Fintech · Compliance · Maps · B2B</span>
+          <span class="h-corner h-corner--r h-label">Portfolio — <span id="h-year">2026</span></span>
+
+          <h1 class="h-title h-in" id="h-title">Basel Hammami</h1>
+          <p class="h-bio h-in">
+            Lead product designer with 5+ years of experience working across
+            cultures, disciplines, and complexity.
+          </p>
+          <span class="h-scroll h-label h-in" aria-hidden="true">Scroll</span>
+        </section>
+
+        <section class="h-resume" aria-labelledby="h-exp">
+          <div class="h-resume-head">
+            <h2 class="h-h2" id="h-exp">Experience</h2>
+          </div>
+
+          <ol class="h-timeline">
+            <li class="h-step">
+              <span class="h-step-when h-label">2021 — 2023</span>
+              <h3 class="h-step-title">Maids.cc</h3>
+              <p class="h-step-sub">Product Designer</p>
+            </li>
+            <li class="h-step">
+              <span class="h-step-when h-label">2023 — 2024</span>
+              <h3 class="h-step-title">Balady App</h3>
+              <p class="h-step-sub">Product Designer</p>
+              <ul class="h-step-links">
+                <li><a href="case-balady.html">Balady+ Maps <span aria-hidden="true">→</span></a></li>
+              </ul>
+            </li>
+            <li class="h-step">
+              <span class="h-step-when h-label">2024 — Now</span>
+              <h3 class="h-step-title">Rakbank</h3>
+              <p class="h-step-sub">Senior Product Designer</p>
+              <ul class="h-step-links">
+                <li><a href="case-rakbank.html">Designing for certainty <span aria-hidden="true">→</span></a></li>
+                <li><a href="case-mtmx.html">Transfer Tracking <span aria-hidden="true">→</span></a></li>
+              </ul>
+            </li>
+            <li class="h-step">
+              <span class="h-step-when h-label">Languages</span>
+              <h3 class="h-step-title">English · Arabic · Russian</h3>
+              <ul class="h-step-links">
+                <li><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=basselhammami@gmail.com&amp;su=Portfolio%20inquiry" target="_blank" rel="noopener">Email <span aria-hidden="true">↗</span></a></li>
+                <li><a href="https://www.linkedin.com/in/basel-hammami-706521155/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a></li>
+                <li><a href="assets/basel-hammami-cv.pdf?v=2" target="_blank" rel="noopener">Download CV <span aria-hidden="true">↓</span></a></li>
+              </ul>
+            </li>
+          </ol>
+        </section>
       </div>
+
+      <!-- ── Act 3: work, scrolled sideways ── -->
+      <section class="h-work" aria-labelledby="h-work-title">
+        <div class="h-work-pin">
+          <div class="h-work-track">
+
+            <div class="h-panel h-panel--intro">
+              <div class="h-panel-head">
+                <h2 class="h-h2" id="h-work-title">Case <em>studies</em></h2>
+                <p>04 — Fintech, compliance and maps</p>
+              </div>
+              <img class="h-panel-face" src="assets/basel.jpg?v=4" alt="" width="1200" height="1200" loading="lazy" decoding="async" />
+            </div>
+
+            <!-- 01 · Rakbank CLM -->
+            <article class="h-panel" aria-labelledby="w1">
+              <header class="h-panel-head" data-rise>
+                <span class="h-panel-num h-label">01</span>
+                <h3 class="h-panel-title" id="w1">Designing for certainty</h3>
+                <span class="h-panel-meta">Rakbank · 2024</span>
+              </header>
+              <div class="h-panel-body">
+                <div data-rise>
+                  <p class="h-panel-outcome">The audit trail that lets Rakbank prove why every compliance decision was made</p>
+                  <ul class="h-panel-tags" aria-label="Tags">
+                    <li>Product Design</li><li>Rakbank</li><li>Compliance</li><li>KYC</li>
+                  </ul>
+                </div>
+                <a class="h-shot h-shot--wide" href="case-rakbank.html" tabindex="-1" aria-hidden="true" data-rise>
+                  <img src="assets/clm-audit-timeline.webp" alt="" width="2879" height="1790" loading="lazy" decoding="async" />
+                </a>
+              </div>
+              <footer class="h-panel-foot">
+                <a class="h-open" href="case-rakbank.html">Open case study <span aria-hidden="true">→</span></a>
+                <a class="h-open h-open--ghost" href="presentation-clm.html">Check CLM presentation <span aria-hidden="true">→</span></a>
+              </footer>
+            </article>
+
+            <!-- 02 · Transfer Tracking -->
+            <article class="h-panel" aria-labelledby="w2">
+              <header class="h-panel-head" data-rise>
+                <span class="h-panel-num h-label">02</span>
+                <h3 class="h-panel-title" id="w2">Transfer Tracking</h3>
+                <span class="h-panel-meta">Rakbank · 2025</span>
+              </header>
+              <div class="h-panel-body">
+                <div data-rise>
+                  <p class="h-panel-outcome">Turned the SWIFT MT→MX migration into live, step-level tracking for international transfers</p>
+                  <ul class="h-panel-tags" aria-label="Tags">
+                    <li>Product Management</li><li>Rakbank</li><li>Payments</li><li>SWIFT</li>
+                  </ul>
+                </div>
+                <a class="h-shot h-shot--phone" href="case-mtmx.html" tabindex="-1" aria-hidden="true" data-rise>
+                  <img src="assets/mtmx-card-v2.webp" alt="" width="863" height="1771" loading="lazy" decoding="async" />
+                </a>
+              </div>
+              <footer class="h-panel-foot">
+                <a class="h-open" href="case-mtmx.html">Open case study <span aria-hidden="true">→</span></a>
+              </footer>
+            </article>
+
+            <!-- 03 · Balady+ Maps -->
+            <article class="h-panel" aria-labelledby="w3">
+              <header class="h-panel-head" data-rise>
+                <span class="h-panel-num h-label">03</span>
+                <h3 class="h-panel-title" id="w3">Balady+ Maps</h3>
+                <span class="h-panel-meta">Balady App · 2024</span>
+              </header>
+              <div class="h-panel-body">
+                <div data-rise>
+                  <p class="h-panel-outcome">Reimagined a government map for effortless parking and free-roam exploration</p>
+                  <ul class="h-panel-tags" aria-label="Tags">
+                    <li>Product Design</li><li>Mobility</li><li>Maps</li><li>iOS</li>
+                  </ul>
+                </div>
+                <a class="h-shot h-shot--phone h-shot--balady" href="case-balady.html" tabindex="-1" aria-hidden="true" data-rise>
+                  <img src="assets/balady-card.webp" alt="" width="863" height="1771" loading="lazy" decoding="async" />
+                </a>
+              </div>
+              <footer class="h-panel-foot">
+                <a class="h-open" href="case-balady.html">Open case study <span aria-hidden="true">→</span></a>
+              </footer>
+            </article>
+
+            <!-- 04 · Kafu -->
+            <article class="h-panel" aria-labelledby="w4">
+              <header class="h-panel-head" data-rise>
+                <span class="h-panel-num h-label">04</span>
+                <h3 class="h-panel-title" id="w4">Budgeting in Kafu</h3>
+                <span class="h-panel-meta">Concept · 2025</span>
+              </header>
+              <div class="h-panel-body">
+                <div data-rise>
+                  <p class="h-panel-outcome">A budgeting concept that flags overspending early enough to course-correct</p>
+                  <ul class="h-panel-tags" aria-label="Tags">
+                    <li>Product Design</li><li>Fintech</li><li>Banking</li><li>iOS</li>
+                  </ul>
+                </div>
+                <a class="h-shot h-shot--phone h-shot--kafu" href="case-kafu.html" tabindex="-1" aria-hidden="true" data-rise>
+                  <img src="assets/kafu-hero-2.webp" alt="" width="812" height="1668" loading="lazy" decoding="async" />
+                </a>
+              </div>
+              <footer class="h-panel-foot">
+                <a class="h-open" href="case-kafu.html">Open case study <span aria-hidden="true">→</span></a>
+              </footer>
+            </article>
+
+          </div>
+          <div class="h-work-progress" aria-hidden="true"><span></span></div>
+          <span class="h-work-hint h-label" aria-hidden="true">Keep scrolling</span>
+        </div>
+      </section>
+
+      <!-- ── Closing ── -->
+      <section class="h-end" aria-labelledby="h-end-title">
+        <div class="h-end-inner" data-rise>
+          <h2 class="h-end-title" id="h-end-title">Get in touch</h2>
+          <ul class="h-end-links">
+            <li><a class="h-chip" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=basselhammami@gmail.com&amp;su=Portfolio%20inquiry" target="_blank" rel="noopener">Email <span aria-hidden="true">↗</span></a></li>
+            <li><a class="h-chip" href="https://www.linkedin.com/in/basel-hammami-706521155/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a></li>
+            <li><a class="h-chip h-chip--ghost" href="assets/basel-hammami-cv.pdf?v=2" target="_blank" rel="noopener">Download CV <span aria-hidden="true">↓</span></a></li>
+          </ul>
+        </div>
+        <footer class="h-foot h-label">
+          <span>© <span class="h-year-copy">2026</span> Basel Hammami</span>
+          <span>English · Arabic · Russian</span>
+        </footer>
+      </section>
     </main>
 
-    <div class="cv-hint" id="hint" aria-hidden="true">Drag or scroll to move · Pinch to zoom</div>
-
-    <div class="cv-dock cv-dock--zoom">
-      <button type="button" id="zoom-out" class="cv-icon-btn" aria-label="Zoom out">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg>
-      </button>
-      <span class="cv-zoom-level" id="zoom-level" aria-live="polite">100%</span>
-      <button type="button" id="zoom-in" class="cv-icon-btn" aria-label="Zoom in">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><line x1="12" y1="5" x2="12" y2="19"/></svg>
-      </button>
-      <button type="button" id="zoom-fit" class="cv-icon-btn" aria-label="Fit everything on screen">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V5a1 1 0 0 1 1-1h4M20 9V5a1 1 0 0 0-1-1h-4M4 15v4a1 1 0 0 0 1 1h4M20 15v4a1 1 0 0 1-1 1h-4"/></svg>
-      </button>
-    </div>
-
-    <div class="cv-dock cv-dock--view" role="group" aria-label="View">
-      <button type="button" id="view-canvas" class="cv-view-btn" aria-pressed="true">
-        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7.5 6h9M6.3 8.2l4.4 7.6M17.7 8.2l-4.4 7.6"/></svg>
-        Canvas
-      </button>
-      <button type="button" id="view-list" class="cv-view-btn" aria-pressed="false">
-        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="10" height="18" rx="1.5"/><rect x="15" y="3" width="6" height="8" rx="1.5"/><rect x="15" y="13" width="6" height="8" rx="1.5"/></svg>
-        Overview
-      </button>
-    </div>
-
-    <footer class="cv-credit">© <span id="cv-year">2026</span> Basel Hammami</footer>
-
-    <script src="canvas.js?v=13"></script>
+    <script src="home.js?v=1"></script>
   </body>
 </html>

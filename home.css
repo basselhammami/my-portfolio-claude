@@ -1,0 +1,855 @@
+/* ==========================================================================
+   Home — a scroll story in three acts
+   1. Hero: the photo blends into a red page, handwritten name over it
+   2. Résumé: the photo stays pinned and zooms in while a timeline plays
+   3. Work: the page turns sideways into dark panels, one per case study
+   ========================================================================== */
+
+:root {
+  --red: #d4121c;
+  --red-hi: #df1720;
+  --red-lo: #c50f18;
+  --ink: #141313;
+  --ink-2: #1d1b1b;
+  --ink-line: rgba(255, 255, 255, 0.1);
+  --cream: #f6ecdc;
+  --white: #fff;
+  --soft: rgba(255, 255, 255, 0.72);
+  --faint: rgba(255, 255, 255, 0.5);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --f-hand: "Caveat", "Segoe Print", cursive;
+  --f-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --f-sans: "Schibsted Grotesk", "Inter", -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, Arial, sans-serif;
+  --f-mono: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --pad: clamp(1.25rem, 3vw, 2.5rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body.h-body {
+  margin: 0;
+  background: var(--red);
+  color: var(--white);
+  font-family: var(--f-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.h-skip {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--white);
+}
+.h-skip:focus {
+  top: 1rem;
+}
+
+:focus-visible {
+  outline: 2px solid var(--cream);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Small spaced-out caps used for labels everywhere */
+.h-label {
+  font-family: var(--f-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+/* ── Film grain over everything ── */
+.h-grain {
+  position: fixed;
+  inset: -50%;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.12;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.6 -0.35'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: h-grain 1.2s steps(6) infinite;
+}
+@keyframes h-grain {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-3%, 2%); }
+  40% { transform: translate(2%, -4%); }
+  60% { transform: translate(-4%, -1%); }
+  80% { transform: translate(3%, 3%); }
+  100% { transform: translate(0, 0); }
+}
+
+/* ── Top bar ── */
+.h-bar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: var(--pad);
+  pointer-events: none;
+}
+.h-bar > * {
+  pointer-events: auto;
+}
+.h-id {
+  display: grid;
+  gap: 0.35rem;
+}
+.h-id-name {
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.h-id-role {
+  color: var(--soft);
+}
+.h-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.h-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  height: 2.25rem;
+  padding: 0 0.95rem;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  background: rgba(20, 19, 19, 0.82);
+  color: var(--white);
+  backdrop-filter: blur(8px);
+  transition: background-color 0.25s var(--ease), color 0.25s var(--ease),
+    transform 0.25s var(--ease);
+}
+.h-chip:hover {
+  background: var(--cream);
+  color: var(--ink);
+}
+.h-chip--ghost {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+}
+.h-lang {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(20, 19, 19, 0.82);
+  backdrop-filter: blur(8px);
+}
+.h-lang a {
+  display: inline-flex;
+  align-items: center;
+  height: 1.875rem;
+  padding: 0 0.7rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--faint);
+  transition: color 0.2s var(--ease), background-color 0.2s var(--ease);
+}
+.h-lang a:hover {
+  color: var(--white);
+}
+.h-lang a[aria-current="page"] {
+  background: var(--white);
+  color: var(--ink);
+}
+
+/* Corner labels that frame the hero */
+.h-corner {
+  position: absolute;
+  z-index: 5;
+  color: var(--soft);
+}
+.h-corner--bl {
+  left: var(--pad);
+  bottom: var(--pad);
+}
+.h-corner--r {
+  right: var(--pad);
+  top: 50%;
+  writing-mode: vertical-rl;
+  transform: translateY(-50%);
+}
+
+/* ==========================================================================
+   Act 1 + 2 — Intro (hero + résumé share one pinned photo)
+   ========================================================================== */
+
+.h-intro {
+  position: relative;
+  background: radial-gradient(120% 90% at 50% 0%, var(--red-hi) 0%, var(--red) 45%, var(--red-lo) 100%);
+}
+
+/* The photo layer: pinned to the viewport for the whole intro */
+.h-figure-track {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.h-figure {
+  --p: 0;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+.h-figure-img {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: min(92vh, 100vw);
+  width: min(92svh, 100vw);
+  aspect-ratio: 1;
+  transform-origin: 50% 36%;
+  transform: translateX(calc(-50% - var(--p) * 22vw)) translateY(calc(var(--p) * 18%))
+    scale(calc(1 + var(--p) * 1.15));
+  will-change: transform;
+}
+.h-figure-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Soften the square edges so the red of the photo melts into the page */
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 24%, #000 76%, transparent 100%),
+    linear-gradient(180deg, transparent 0%, #000 22%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 24%, #000 76%, transparent 100%),
+    linear-gradient(180deg, transparent 0%, #000 22%);
+  mask-composite: intersect;
+  filter: saturate(1.05) contrast(1.04);
+}
+/* Darkens and tints the photo as it zooms, so the timeline stays legible */
+.h-figure-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(20, 8, 8, 0.15) 0%, rgba(30, 6, 8, 0.55) 55%, rgba(30, 6, 8, 0.72) 100%);
+  opacity: var(--p);
+}
+
+/* ── Hero copy ── */
+.h-hero {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 0 var(--pad) clamp(1.5rem, 5vh, 3rem);
+  text-align: center;
+}
+.h-title {
+  margin: 0;
+  font-family: var(--f-hand);
+  font-weight: 700;
+  font-size: clamp(4rem, 11vw, 9.5rem);
+  line-height: 0.85;
+  letter-spacing: -0.01em;
+  color: var(--cream);
+  text-shadow: 0 6px 40px rgba(60, 0, 0, 0.35);
+}
+.h-bio {
+  max-width: 34rem;
+  margin: 1.25rem auto 0;
+  font-family: var(--f-serif);
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  line-height: 1.35;
+  color: var(--white);
+  text-shadow: 0 2px 18px rgba(40, 0, 0, 0.5);
+}
+.h-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.h-tags li {
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  background: rgba(20, 19, 19, 0.55);
+  backdrop-filter: blur(6px);
+}
+.h-scroll {
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+  margin-top: clamp(1.25rem, 4vh, 2.5rem);
+  color: var(--soft);
+}
+.h-scroll::after {
+  content: "";
+  width: 1px;
+  height: 2.75rem;
+  background: linear-gradient(var(--white), transparent);
+  transform-origin: top;
+  animation: h-drip 2.2s var(--ease) infinite;
+}
+@keyframes h-drip {
+  0% { transform: scaleY(0); opacity: 1; }
+  60% { transform: scaleY(1); opacity: 1; }
+  100% { transform: scaleY(1); opacity: 0; }
+}
+
+/* Hero entrance */
+.h-in {
+  animation: h-rise 1s var(--ease) both;
+}
+.h-in:nth-child(2) { animation-delay: 0.12s; }
+.h-in:nth-child(3) { animation-delay: 0.22s; }
+.h-in:nth-child(4) { animation-delay: 0.32s; }
+.h-figure-img {
+  animation: h-figure-in 1.4s var(--ease) both;
+}
+@keyframes h-rise {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes h-figure-in {
+  from { opacity: 0; translate: 0 6%; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+/* ── Résumé ── */
+.h-resume {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 36rem);
+  gap: 0 4rem;
+  padding: 18vh var(--pad) 30vh;
+}
+.h-resume-head {
+  grid-column: 2;
+  margin: 0 0 4rem;
+}
+.h-h2 {
+  margin: 0;
+  font-family: var(--f-serif);
+  font-weight: 400;
+  font-size: clamp(3rem, 6vw, 5rem);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: var(--cream);
+}
+.h-h2 em {
+  font-style: italic;
+}
+
+.h-timeline {
+  grid-column: 2;
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* the rail, and its filled part that follows the scroll */
+.h-timeline::before,
+.h-timeline::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 0.6rem;
+  bottom: 0;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.22);
+}
+.h-timeline::after {
+  background: var(--cream);
+  transform-origin: top;
+  transform: scaleY(var(--fill, 0));
+}
+.h-step {
+  position: relative;
+  min-height: 52vh;
+  padding-left: 2.25rem;
+  opacity: 0.28;
+  transform: translateY(12px);
+  transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
+}
+.h-step:last-child {
+  min-height: 0;
+}
+.h-step.is-on {
+  opacity: 1;
+  transform: none;
+}
+.h-step::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.35rem;
+  z-index: 1;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--red);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.5);
+  transition: background-color 0.4s var(--ease), box-shadow 0.4s var(--ease);
+}
+.h-step.is-on::before {
+  background: var(--cream);
+  box-shadow: 0 0 0 4px rgba(246, 236, 220, 0.25);
+}
+.h-step-when {
+  color: var(--soft);
+}
+.h-step-title {
+  margin: 0.6rem 0 0.25rem;
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+.h-step-sub {
+  margin: 0;
+  font-size: 1.0625rem;
+  color: var(--soft);
+}
+.h-step-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.h-step-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.25rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.4);
+  transition: background-color 0.25s var(--ease), color 0.25s var(--ease);
+}
+.h-step-links a:hover {
+  background: var(--cream);
+  color: var(--ink);
+}
+
+/* ==========================================================================
+   Act 3 — Work, scrolled sideways
+   ========================================================================== */
+
+.h-work {
+  position: relative;
+  background: var(--ink);
+}
+.h-work-pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+.h-work-track {
+  display: flex;
+  height: 100%;
+  width: max-content;
+  will-change: transform;
+}
+
+.h-panel {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  width: min(80vw, 68rem);
+  height: 100%;
+  padding: calc(var(--pad) + 4rem) clamp(2rem, 5vw, 5rem) clamp(2rem, 6vh, 4rem);
+  border-right: 1px solid var(--ink-line);
+  background: var(--ink);
+}
+.h-panel:nth-child(even) {
+  background: var(--ink-2);
+}
+
+/* The red intro panel that hands off from the résumé */
+.h-panel--intro {
+  width: min(38vw, 30rem);
+  background: var(--red-lo) !important;
+  border-right: 0;
+  overflow: hidden;
+}
+.h-panel--intro .h-h2 {
+  position: relative;
+  z-index: 1;
+}
+.h-panel--intro p {
+  position: relative;
+  z-index: 1;
+  max-width: 16rem;
+  margin: 1rem 0 0;
+  font-size: 1rem;
+  color: var(--soft);
+}
+.h-panel-face {
+  position: absolute;
+  left: -30%;
+  bottom: -8%;
+  width: 150%;
+  max-width: none;
+  -webkit-mask-image: radial-gradient(60% 60% at 50% 55%, #000 50%, transparent 100%);
+  mask-image: radial-gradient(60% 60% at 50% 55%, #000 50%, transparent 100%);
+  opacity: 0.9;
+}
+
+.h-panel-head {
+  display: grid;
+  gap: 0.5rem;
+}
+.h-panel-num {
+  color: var(--faint);
+}
+.h-panel-title {
+  margin: 0;
+  font-size: clamp(2.25rem, 4.4vw, 4rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+.h-panel-meta {
+  font-size: 0.9375rem;
+  color: var(--faint);
+  letter-spacing: 0.02em;
+}
+
+.h-panel-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  min-height: 0;
+  padding: 2rem 0;
+}
+.h-panel-outcome {
+  margin: 0;
+  font-family: var(--f-serif);
+  font-size: clamp(1.5rem, 2.4vw, 2.125rem);
+  line-height: 1.2;
+  color: var(--cream);
+}
+.h-panel-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.h-panel-tags li {
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--soft);
+  box-shadow: inset 0 0 0 1px var(--ink-line);
+}
+
+/* Screenshot frame */
+.h-shot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 100%;
+  max-height: 58vh;
+  min-height: 0;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  background: #262323;
+  transition: transform 0.6s var(--ease);
+}
+.h-shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.9s var(--ease);
+}
+.h-shot--wide img {
+  object-position: left top;
+}
+.h-shot--phone {
+  background: radial-gradient(80% 80% at 50% 40%, #3a2222 0%, #1f1c1c 100%);
+}
+.h-shot--phone img {
+  width: auto;
+  height: 92%;
+  margin-top: 8%;
+  object-fit: contain;
+  object-position: top;
+  filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.5));
+}
+.h-shot--kafu {
+  background: radial-gradient(80% 80% at 50% 40%, #1c3a2a 0%, #171c19 100%);
+}
+.h-shot--balady {
+  background: radial-gradient(80% 80% at 50% 40%, #173a38 0%, #161c1c 100%);
+}
+.h-panel:hover .h-shot img {
+  transform: scale(1.03);
+}
+
+.h-panel-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+.h-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 1.25rem;
+  border-radius: 999px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  background: var(--cream);
+  color: var(--ink);
+  transition: gap 0.25s var(--ease), background-color 0.25s var(--ease);
+}
+.h-open:hover {
+  gap: 0.85rem;
+  background: var(--white);
+}
+.h-open--ghost {
+  background: transparent;
+  color: var(--white);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3);
+}
+.h-open--ghost:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* Progress bar under the sideways scroll */
+.h-work-progress {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(1rem, 3vh, 1.75rem);
+  width: min(18rem, 40vw);
+  height: 2px;
+  transform: translateX(-50%);
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.h-work-progress span {
+  display: block;
+  height: 100%;
+  background: var(--cream);
+  transform-origin: left;
+  transform: scaleX(var(--w, 0));
+}
+.h-work-hint {
+  position: absolute;
+  right: var(--pad);
+  bottom: clamp(0.75rem, 2.6vh, 1.5rem);
+  color: var(--faint);
+  transition: opacity 0.4s var(--ease);
+}
+
+/* ==========================================================================
+   Closing
+   ========================================================================== */
+
+.h-end {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 90vh;
+  padding: 8rem var(--pad) 3rem;
+  text-align: center;
+  background: radial-gradient(100% 80% at 50% 100%, var(--red-hi) 0%, var(--red) 50%, var(--red-lo) 100%);
+  overflow: hidden;
+}
+.h-end-inner {
+  display: grid;
+  justify-items: center;
+  gap: 1.5rem;
+}
+.h-end-title {
+  margin: 0;
+  font-family: var(--f-hand);
+  font-weight: 700;
+  font-size: clamp(4rem, 12vw, 10rem);
+  line-height: 0.85;
+  color: var(--cream);
+}
+.h-end-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.h-end-links .h-chip {
+  height: 2.75rem;
+  padding: 0 1.25rem;
+  font-size: 0.9375rem;
+}
+.h-end-langs {
+  color: var(--soft);
+}
+.h-foot {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: var(--pad);
+  display: flex;
+  justify-content: space-between;
+  padding: 0 var(--pad);
+  color: var(--soft);
+}
+
+/* Fade-up for anything marked [data-rise] */
+.js [data-rise] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
+}
+.js [data-rise].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ==========================================================================
+   Small screens — keep the story, drop the sideways scroll
+   ========================================================================== */
+
+@media (max-width: 860px) {
+  .h-nav .h-chip--hide-sm {
+    display: none;
+  }
+  .h-corner--r,
+  .h-corner--bl {
+    display: none;
+  }
+  /* soft shade behind the fixed bar so text scrolling under it stays out of the way */
+  .h-bar::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 -1.5rem;
+    z-index: -1;
+    background: linear-gradient(rgba(20, 8, 8, 0.85), rgba(20, 8, 8, 0.55) 60%, transparent);
+    pointer-events: none;
+  }
+  .h-figure-img {
+    width: min(135vw, 82svh);
+    transform: translateX(-50%) translateY(calc(var(--p) * 10%)) scale(calc(1 + var(--p) * 0.6));
+  }
+  .h-figure-shade {
+    background: rgba(30, 6, 8, 0.7);
+  }
+  .h-resume {
+    grid-template-columns: 1fr;
+    padding-top: 12vh;
+  }
+  .h-resume-head,
+  .h-timeline {
+    grid-column: 1;
+  }
+  .h-resume-head {
+    margin-bottom: 3rem;
+  }
+  .h-step {
+    min-height: 40vh;
+  }
+
+  .h-work-pin {
+    position: static;
+    height: auto;
+  }
+  .h-work-track {
+    flex-direction: column;
+    width: 100%;
+    transform: none !important;
+  }
+  .h-panel,
+  .h-panel--intro {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    padding: 4rem var(--pad);
+    border-right: 0;
+    border-bottom: 1px solid var(--ink-line);
+  }
+  .h-panel--intro {
+    min-height: 60vh;
+  }
+  .h-panel-body {
+    grid-template-columns: 1fr;
+  }
+  .h-shot {
+    height: 60vh;
+    max-height: 32rem;
+  }
+  .h-work-progress,
+  .h-work-hint {
+    display: none;
+  }
+  .h-foot {
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .h-grain,
+  .h-scroll::after,
+  .h-in,
+  .h-figure-img {
+    animation: none;
+  }
+  .h-figure-img {
+    transform: translateX(-50%);
+  }
+  .h-step,
+  .js [data-rise] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

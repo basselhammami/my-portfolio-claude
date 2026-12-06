@@ -1,0 +1,189 @@
+/* ==========================================================================
+   Theme layer for case study pages
+   Loaded after styles.css. Re-skins the existing case layout to match the
+   home page: warm paper, film grain, serif headings, red accents.
+   ========================================================================== */
+
+:root {
+  --t-red: #d4121c;
+  --t-red-lo: #b80f18;
+  --t-ink: #1a1717;
+  --t-paper: #efe6d6;
+  --t-card: #f8f2e8;
+  --t-line: rgba(26, 23, 23, 0.1);
+  --t-muted: #6e6359;
+  --t-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --t-hand: "Caveat", "Segoe Print", cursive;
+  --fg: var(--t-ink);
+  --muted: var(--t-muted);
+  --border: var(--t-line);
+}
+
+body.n-bg {
+  background: var(--t-paper);
+  color: var(--t-ink);
+}
+
+/* Film grain, same recipe as the home page */
+body.n-bg::after {
+  content: "";
+  position: fixed;
+  inset: -50%;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.1;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.6 -0.35'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ── Header: a red bar, like the home page ── */
+body.n-bg .site-header,
+body.n-bg .site-header.is-scrolled {
+  background: var(--t-red);
+  color: #fff;
+  border-bottom-color: transparent;
+  backdrop-filter: none;
+}
+body.n-bg .site-header.is-scrolled {
+  box-shadow: 0 8px 30px -12px rgba(80, 0, 0, 0.45);
+}
+body.n-bg .brand {
+  font-family: var(--t-hand);
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #f6ecdc;
+}
+body.n-bg .nav-link {
+  color: #fff;
+}
+body.n-bg .nav-right {
+  gap: 0;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(20, 19, 19, 0.82);
+}
+body.n-bg .lang-pill {
+  color: rgba(255, 255, 255, 0.55);
+}
+body.n-bg .lang-pill:hover:not(.is-active) {
+  color: #fff;
+  background: transparent;
+}
+body.n-bg .lang-pill.is-active {
+  background: #fff;
+  color: var(--t-ink);
+}
+
+body.n-bg .back-link {
+  color: var(--t-muted);
+}
+body.n-bg .back-link:hover {
+  color: var(--t-red);
+}
+
+/* ── Cards ── */
+.n-card {
+  background: var(--t-card);
+  box-shadow: 0 0 0 1px var(--t-line);
+}
+.n-hero-tag {
+  background: transparent;
+  border-color: var(--t-line);
+  color: var(--t-muted);
+}
+
+/* ── Type: serif headings, warm body text ── */
+.n-hero-title,
+.n-title,
+.n-tagline {
+  font-family: var(--t-serif);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--t-ink);
+}
+.n-hero-title {
+  font-size: clamp(2.75rem, 6vw, 4.5rem);
+  line-height: 1;
+}
+.n-title {
+  font-size: clamp(1.875rem, 3.4vw, 2.625rem);
+  line-height: 1.05;
+}
+.n-hero-desc,
+.n-card p,
+.n-dot-list li {
+  color: #3d3631;
+}
+.n-dot-list li::before {
+  color: var(--t-red);
+}
+.n-callout {
+  background: #efe5d5;
+}
+
+/* ── Stats ── */
+.n-stat-num {
+  font-family: var(--t-serif);
+  font-weight: 400;
+  font-size: clamp(2.75rem, 6vw, 4rem);
+  color: var(--t-red);
+  letter-spacing: -0.02em;
+}
+.n-stat-label {
+  color: var(--t-muted);
+}
+
+/* ── Pull quote: the one red moment on every page ── */
+.n-moment,
+.n-rakbank .n-moment,
+.n-cram .n-moment,
+.n-balady .n-moment,
+.n-kafu .n-moment {
+  background: var(--t-red);
+  box-shadow: none;
+}
+.n-moment-quote {
+  font-family: var(--t-serif);
+  font-weight: 400 !important;
+  font-size: clamp(1.75rem, 3.6vw, 2.625rem) !important;
+  line-height: 1.15 !important;
+  color: #f6ecdc !important;
+}
+.n-moment-cite {
+  color: rgba(255, 255, 255, 0.72) !important;
+}
+
+/* ── Timeline dots ── */
+.n-timeline::before {
+  background: var(--t-line);
+}
+.n-tl-dot {
+  border-color: var(--t-card);
+  box-shadow: 0 0 0 1px var(--t-line);
+}
+
+/* ── Closing call to action: dark panel, like the home work section ── */
+.n-cta {
+  background: var(--t-ink);
+  box-shadow: none;
+}
+.n-cta .n-title {
+  color: #f6ecdc;
+}
+.n-cta p {
+  color: rgba(255, 255, 255, 0.7);
+}
+.n-pill {
+  background: #f6ecdc;
+  color: var(--t-ink);
+}
+.n-pill:hover {
+  background: #fff;
+  color: var(--t-ink);
+}
+
+/* ── Screenshot backdrops: warm grey instead of cool grey ── */
+.n-img-block {
+  background-color: #e2d8c8;
+}
