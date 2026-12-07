@@ -470,7 +470,7 @@ html[lang="ru"] {
 }
 .h-step {
   position: relative;
-  min-height: 52vh;
+  min-height: 40vh;
   padding-left: 2.25rem;
   opacity: 0.3;
   transform: translateY(12px);
@@ -515,6 +515,13 @@ html[lang="ru"] {
   margin: 0;
   font-size: 1.0625rem;
   color: var(--muted);
+}
+.h-step-note {
+  max-width: 30rem;
+  margin: 0.9rem 0 0;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: #3b3835;
 }
 .h-step-links {
   display: flex;
@@ -873,7 +880,8 @@ html[lang="ru"] {
     margin-bottom: 3rem;
   }
   .h-step {
-    min-height: 40vh;
+    min-height: 0;
+    padding-bottom: 4.5rem;
   }
 
   .h-work-pin {
