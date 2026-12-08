@@ -831,18 +831,29 @@ html[lang="ru"] {
   .h-corner--bl {
     display: none;
   }
-  /* soft shade behind the fixed bar so text scrolling under it stays out of the way */
+  /* solid bar once you start scrolling; it also covers the strip above it */
   .h-bar::before {
     content: "";
     position: absolute;
-    inset: 0 0 -1.5rem;
+    inset: -50vh 0 0;
     z-index: -1;
-    background: linear-gradient(var(--paper), rgba(244, 242, 238, 0.85) 60%, transparent);
+    background: rgba(244, 242, 238, 0.94);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(20, 19, 19, 0.08);
+    opacity: 0;
     pointer-events: none;
-    transition: opacity 0.3s var(--ease);
+    transition: opacity 0.3s var(--ease), background-color 0.3s var(--ease);
+  }
+  .is-scrolled .h-bar::before {
+    opacity: 1;
   }
   .is-dark-bar .h-bar::before {
-    background: linear-gradient(var(--ink), rgba(20, 19, 19, 0.85) 60%, transparent);
+    background: rgba(20, 19, 19, 0.94);
+    border-bottom-color: var(--ink-line);
+  }
+  .h-bar {
+    padding-bottom: 1rem;
   }
   .h-figure-img {
     /* small enough that the head starts below the bio */

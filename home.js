@@ -53,6 +53,8 @@
 
     // The "Scroll" cue goes away as soon as you start scrolling
     if (cue) cue.classList.toggle("is-gone", window.scrollY > 10);
+    // the bar gets a background as soon as the page moves
+    document.body.classList.toggle("is-scrolled", window.scrollY > 10);
 
     // Photo: 0 while the hero is on screen, 1 once the résumé is under way
     if (intro && figure && hero) {
