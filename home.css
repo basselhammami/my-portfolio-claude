@@ -847,10 +847,19 @@ html[lang="ru"] {
   .h-figure-img {
     /* small enough that the head starts below the bio */
     width: min(118vw, calc((100svh - 14rem) * 1.05));
-    transform: translateX(-50%) translateY(calc(var(--p) * 6%)) scale(calc(1 + var(--p) * 0.3));
+  }
+  /* on phones the photo is not pinned: it scrolls away with the hero and is gone */
+  .h-figure {
+    position: relative;
+  }
+  .h-figure-img {
+    transform: translateX(-50%);
   }
   .h-figure-shade {
-    background: rgba(244, 242, 238, 0.86);
+    display: none;
+  }
+  .h-figure::after {
+    opacity: 1;
   }
   .h-id-role {
     letter-spacing: 0.16em;
