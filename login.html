@@ -9,114 +9,178 @@
     <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png?v=6" />
     <title>Enter password · Basel Hammami</title>
     <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#f4f2ee" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Inter:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=48" />
     <style>
-      .login-page {
+      :root {
+        --red: #d4121c;
+        --paper: #f4f2ee;
+        --paper-2: #e9e6e0;
+        --ink: #141313;
+        --muted: #6b6661;
+        --line: rgba(20, 19, 19, 0.16);
+        --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      *, *::before, *::after { box-sizing: border-box; }
+      html, body { margin: 0; }
+      body {
         min-height: 100vh;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 2rem 1.5rem 5rem;
+        min-height: 100svh;
+        display: grid;
+        place-items: center;
+        padding: 2rem 1.5rem;
+        background: radial-gradient(120% 90% at 50% 0%, #f8f7f4 0%, var(--paper) 50%, var(--paper-2) 100%);
+        color: var(--ink);
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
       }
-      .login-hero {
-        padding: 0;
+      /* film grain, same recipe as the rest of the site */
+      body::after {
+        content: "";
+        position: fixed;
+        inset: -50%;
+        pointer-events: none;
+        opacity: 0.1;
+        mix-blend-mode: multiply;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.6 -0.35'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
       }
-      .login-hero .eyebrow {
-        margin: 0 0 1.25rem;
-      }
-      .login-avatar {
-        margin: 0 0 1.5rem;
-      }
-      .login-hero .hero-title {
-        font-size: clamp(1.5rem, 4vw, 2rem);
-        line-height: 1.2;
-      }
-      .login-form {
-        display: flex;
-        flex-direction: column;
-        gap: 0.75rem;
+      a { color: inherit; }
+      .login {
         width: 100%;
+        max-width: 26rem;
+        text-align: center;
+        animation: rise 0.9s var(--ease) both;
+      }
+      @keyframes rise {
+        from { opacity: 0; transform: translateY(16px); }
+        to { opacity: 1; transform: none; }
+      }
+      .login-face {
+        display: block;
+        width: 5.5rem;
+        height: 5.5rem;
+        margin: 0 auto 1.5rem;
+        border-radius: 50%;
+        background: var(--paper-2);
+      }
+      .login-label {
+        margin: 0 0 1rem;
+        font-size: 0.6875rem;
+        font-weight: 500;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .login-title {
+        margin: 0;
+        font-family: "Fraunces", Georgia, "Times New Roman", serif;
+        font-weight: 400;
+        font-size: clamp(2rem, 6vw, 2.75rem);
+        line-height: 1.05;
+        letter-spacing: -0.03em;
+      }
+      .login-sub {
+        margin: 1rem auto 0;
+        max-width: 22rem;
+        font-size: 0.9375rem;
+        line-height: 1.6;
+        color: #3b3835;
+      }
+      .login-sub a {
+        text-decoration: underline;
+        text-decoration-color: rgba(212, 18, 28, 0.45);
+        text-underline-offset: 0.2em;
+        transition: color 0.2s var(--ease);
+      }
+      .login-sub a:hover { color: var(--red); }
+      .login-form {
+        display: grid;
+        gap: 0.625rem;
         max-width: 19rem;
         margin: 2rem auto 0;
       }
-      .login-input {
+      .login-input,
+      .login-btn {
         width: 100%;
-        padding: 0.7rem 1.1rem;
-        border: 1px solid var(--border);
-        border-radius: var(--radius-pill);
+        height: 3rem;
+        border-radius: 999px;
         font: inherit;
         font-size: 0.9375rem;
+      }
+      .login-input {
+        padding: 0 1.25rem;
+        border: 0;
+        box-shadow: inset 0 0 0 1px var(--line);
+        background: rgba(255, 255, 255, 0.55);
+        color: var(--ink);
         text-align: center;
-        background: #fff;
-        color: var(--fg);
         outline: none;
-        transition: border-color 0.2s var(--ease-out),
-          box-shadow 0.2s var(--ease-out);
+        transition: box-shadow 0.2s var(--ease), background-color 0.2s var(--ease);
       }
       .login-input::placeholder {
-        color: var(--muted, #888);
+        color: var(--muted);
         opacity: 1;
-        transition: opacity 0.15s var(--ease-out);
+        transition: opacity 0.15s var(--ease);
       }
-      /* Once the caret is in the field, the hint has done its job — drop it so
-         the placeholder never sits behind what is being typed. */
-      .login-input:focus::placeholder {
-        opacity: 0;
-      }
+      /* once the caret is in the field the hint has done its job */
+      .login-input:focus::placeholder { opacity: 0; }
       .login-input:focus {
-        border-color: #000;
-        box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.06);
+        background: #fff;
+        box-shadow: inset 0 0 0 1px var(--ink), 0 0 0 4px rgba(20, 19, 19, 0.06);
       }
-      .login-form .btn {
-        width: 100%;
+      .login-btn {
+        border: 0;
+        background: var(--ink);
+        color: var(--paper);
+        font-weight: 500;
+        cursor: pointer;
+        transition: background-color 0.25s var(--ease), transform 0.25s var(--ease);
       }
+      .login-btn:hover { background: var(--red); }
+      .login-btn:active { transform: scale(0.98); }
       .login-error {
         min-height: 1.25em;
-        margin: 0.1rem 0 0;
+        margin: 0.25rem 0 0;
         font-size: 0.85rem;
-        color: #c0392b;
+        color: var(--red);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .login { animation: none; }
       }
     </style>
   </head>
   <body>
-    <main class="page login-page">
-      <section class="hero login-hero">
-        <p class="eyebrow">BASEL HAMMAMI</p>
-        <img
-          class="avatar login-avatar"
-          src="assets/basel.jpg?v=4"
-          alt="Basel Hammami" width="1200" height="1200" />
-        <h1 class="hero-title" id="login-title">These case studies are private</h1>
-        <p class="hero-sub">
-          Enter the password, or
-          <a
-            href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=basselhammami@gmail.com&amp;su=Portfolio%20access%20request"
-            target="_blank" rel="noopener"
-            style="text-decoration: underline">email me</a> to request access.
-          You can also go back to the
-          <a href="index.html" style="text-decoration: underline">homepage</a>.
-        </p>
-        <form id="login-form" class="login-form" autocomplete="off">
-          <input
-            id="password"
-            class="login-input"
-            type="password"
-            name="password"
-            placeholder="Enter password"
-            aria-label="Password"
-            autofocus
-            required
-          />
-          <button type="submit" class="btn btn-primary">Enter</button>
-          <p id="login-error" class="login-error" role="alert" aria-live="polite"></p>
-        </form>
-      </section>
+    <main class="login" aria-labelledby="login-title">
+      <img class="login-face" src="assets/basel-mini.webp?v=1" alt="Basel Hammami" width="88" height="88" />
+      <p class="login-label">Basel Hammami</p>
+      <h1 class="login-title" id="login-title">These case studies are private</h1>
+      <p class="login-sub">
+        Enter the password, or
+        <a
+          href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=basselhammami@gmail.com&amp;su=Portfolio%20access%20request"
+          target="_blank" rel="noopener">email me</a> to request access.
+        You can also go back to the
+        <a href="index.html">homepage</a>.
+      </p>
+      <form id="login-form" class="login-form" autocomplete="off">
+        <input
+          id="password"
+          class="login-input"
+          type="password"
+          name="password"
+          placeholder="Enter password"
+          aria-label="Password"
+          autofocus
+          required
+        />
+        <button type="submit" class="login-btn">Enter</button>
+        <p id="login-error" class="login-error" role="alert" aria-live="polite"></p>
+      </form>
     </main>
 
     <script>
