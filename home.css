@@ -126,10 +126,10 @@ img {
   inset: 0 0 auto;
   z-index: 50;
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: var(--pad);
+  padding: 0.875rem var(--pad);
   pointer-events: none;
   transition: color 0.3s var(--ease);
 }
@@ -799,8 +799,8 @@ html[lang="ru"] .h-panel-title {
   padding: clamp(5rem, 12vh, 8rem) var(--pad) clamp(4rem, 10vh, 7rem);
 }
 .h-work-title {
-  max-width: 76rem;
-  margin: 0 auto clamp(2rem, 5vh, 3.5rem);
+  max-width: 62rem;
+  margin: 0 auto clamp(2rem, 5vh, 3rem);
   color: var(--on-ink);
 }
 .h-work-pin {
@@ -811,10 +811,10 @@ html[lang="ru"] .h-panel-title {
 .h-work-track {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.25rem;
+  gap: 1rem;
   width: auto;
   height: auto;
-  max-width: 76rem;
+  max-width: 62rem;
   margin: 0 auto;
   transform: none !important;
 }
@@ -825,9 +825,9 @@ html[lang="ru"] .h-panel-title {
   width: auto;
   height: auto;
   min-height: 0;
-  padding: 0.75rem 0.75rem 1.75rem;
+  padding: 0.625rem 0.625rem 1.375rem;
   border-right: 0;
-  border-radius: 1.5rem;
+  border-radius: 1.25rem;
   background: var(--ink-2);
   box-shadow: inset 0 0 0 1px var(--ink-line);
 }
@@ -837,23 +837,23 @@ html[lang="ru"] .h-panel-title {
 }
 .h-panel .h-shot {
   order: -1;
-  height: clamp(16rem, 26vw, 24rem);
-  margin-bottom: 1.75rem;
-  border-radius: 1rem;
+  height: clamp(13rem, 20vw, 18rem);
+  margin-bottom: 1.375rem;
+  border-radius: 0.875rem;
 }
 .h-panel-head,
 .h-panel-body > div,
 .h-panel-foot {
-  padding: 0 clamp(0.75rem, 1.5vw, 1.25rem);
+  padding: 0 clamp(0.625rem, 1.2vw, 1rem);
 }
 .h-panel-title {
-  font-size: clamp(2rem, 3.2vw, 2.75rem);
+  font-size: clamp(1.75rem, 2.5vw, 2.25rem);
 }
 .h-panel-body > div {
-  margin-top: 1.25rem;
+  margin-top: 1rem;
 }
 .h-panel-outcome {
-  font-size: clamp(1.125rem, 1.6vw, 1.375rem);
+  font-size: clamp(1.0625rem, 1.3vw, 1.1875rem);
   line-height: 1.35;
   color: var(--on-ink-soft);
 }
@@ -862,7 +862,16 @@ html[lang="ru"] .h-panel-title {
 }
 .h-panel-foot {
   margin-top: auto;
-  padding-top: 1.75rem;
+  padding-top: 1.375rem;
+}
+.h-panel-foot {
+  gap: 0.5rem;
+}
+.h-panel .h-open {
+  min-height: 2.375rem;
+  padding: 0 1rem;
+  font-size: 0.8125rem;
+  gap: 0.4rem;
 }
 
 /* ==========================================================================
@@ -964,7 +973,8 @@ html[lang="ru"] .h-panel-title {
     border-bottom-color: var(--ink-line);
   }
   .h-bar {
-    padding-bottom: 1rem;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
   }
   .h-figure-img {
     /* small enough that the head starts below the bio */
