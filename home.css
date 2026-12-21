@@ -615,9 +615,14 @@ html[lang="ru"] {
   font-size: clamp(2.5rem, 4.8vw, 4.5rem);
   font-weight: 400;
   letter-spacing: -0.035em;
-  line-height: 1;
+  line-height: 1.06;
+}
+/* Literata hangs lower than Fraunces, so Russian titles need more room */
+html[lang="ru"] .h-panel-title {
+  line-height: 1.12;
 }
 .h-panel-meta {
+  margin-top: 0.5rem;
   font-size: 0.9375rem;
   color: var(--on-ink-faint);
   letter-spacing: 0.02em;
