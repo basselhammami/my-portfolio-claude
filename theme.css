@@ -107,18 +107,20 @@ body.n-bg .nav-right {
   gap: 0;
   padding: 3px;
   border-radius: 999px;
-  background: var(--t-ink);
+  background: rgba(20, 19, 19, 0.05);
+  box-shadow: inset 0 0 0 1px rgba(20, 19, 19, 0.16);
 }
 body.n-bg .lang-pill {
-  color: rgba(244, 242, 238, 0.55);
+  color: var(--t-muted);
 }
 body.n-bg .lang-pill:hover:not(.is-active) {
-  color: var(--t-paper);
+  color: var(--t-ink);
   background: transparent;
 }
 body.n-bg .lang-pill.is-active {
-  background: var(--t-paper);
+  background: #fff;
   color: var(--t-ink);
+  box-shadow: 0 1px 2px rgba(20, 19, 19, 0.1);
 }
 
 body.n-bg .back-link {
