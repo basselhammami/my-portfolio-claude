@@ -216,8 +216,12 @@ body.n-bg .back-link:hover {
 .n-dot-list li {
   color: #3b3835;
 }
+/* no bullet marks: items are told apart by spacing */
 .n-dot-list li::before {
-  color: var(--t-red);
+  content: none;
+}
+.n-dot-list li {
+  padding: 0.35rem 0;
 }
 .n-callout {
   background: #f0eee9;
