@@ -35,14 +35,10 @@
   var travel = 0;
   function sizeWork() {
     if (!work || !track) return;
-    if (narrow.matches) {
-      work.style.height = "";
-      track.style.transform = "";
-      travel = 0;
-      return;
-    }
-    travel = Math.max(0, track.scrollWidth - window.innerWidth);
-    work.style.height = window.innerHeight + travel + "px";
+    // the cases are a plain grid now: no pinning, no sideways travel
+    work.style.height = "";
+    track.style.transform = "";
+    travel = 0;
   }
 
   /* ── One frame of scroll-driven updates ── */
