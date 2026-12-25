@@ -49,7 +49,7 @@
             <img src="assets/rakbank-logo-full-new.png" class="n-hero-logo n-up" alt="Rakbank" width="2047" height="313" />
             <h1 class="n-hero-title n-up">Follow the money</h1>
             <p class="n-hero-desc n-up">
-              SWIFT's mandatory ISO 20022 migration carried rich status data most banks treat as invisible plumbing. I turned that mandate into a live, step-by-step tracker that shows customers exactly where their money is.
+              Banks had to switch SWIFT payments to a new message format, ISO 20022. It carries detailed status data that most banks just ignore. I used it to build a live tracker that shows customers exactly where their money is.
             </p>
             <div class="n-hero-tags n-up">
               <span class="n-hero-tag">Product Manager</span>
@@ -77,15 +77,15 @@
         <div class="n-card n-stats n-rise" data-reveal>
           <div class="n-stat n-up">
             <span class="n-stat-num" data-count="19">19</span>
-            <span class="n-stat-label">Transfer states scoped, failures and reversals included</span>
+            <span class="n-stat-label">Transfer states mapped, failures and reversals included</span>
           </div>
           <div class="n-stat n-up">
             <span class="n-stat-num n-stat-static">MT&nbsp;→&nbsp;MX</span>
-            <span class="n-stat-label">Compliance mandate, reframed as a customer feature</span>
+            <span class="n-stat-label">A required migration, turned into something customers use</span>
           </div>
           <div class="n-stat n-up">
             <span class="n-stat-num n-stat-static">Live</span>
-            <span class="n-stat-label">Shipped in Rakbank's international payments</span>
+            <span class="n-stat-label">Live in Rakbank's international payments</span>
           </div>
         </div>
 
@@ -93,40 +93,40 @@
         <div class="n-grid-2">
 
           <div class="n-card n-rise" data-reveal>
-            <h2 class="n-title n-up">The opportunity</h2>
-            <p class="n-up">Send money out of the country and it vanished. For hours or days it moved through the SWIFT network with no signal to the person who sent it, and the app answered with a single word: <em>pending</em>.</p>
-            <p class="n-up">“Where is my transfer?” was a recurring, measurable driver of support contacts: a repeating, quantifiable cost, and behind every call a customer who <em>couldn't tell</em> whether their money was safe. The pain was sizeable and the fix was fundable, because the ISO 20022 migration was already paying for the data it needed.</p>
+            <h2 class="n-title n-up">The problem</h2>
+            <p class="n-up">When you sent money abroad, it just disappeared. For hours, sometimes days, it moved through the SWIFT network and you heard nothing. The app showed one word: <em>pending</em>.</p>
+            <p class="n-up">So people called. “Where is my transfer?” kept coming up in support, and every one of those calls was someone who <em>couldn't tell</em> if their money was safe. The good news: the migration we had to do anyway already gave us the data to fix it.</p>
           </div>
 
           <div class="n-card n-rise" data-reveal>
-            <h2 class="n-title n-up">The bet, and how we'd measure it</h2>
-            <p class="n-up">Spend a compliance-mandated migration on a trust feature: a clear, living answer to “where is my money right now?”, honest even when a transfer fails, so people don't have to phone in to feel safe.</p>
-            <p class="n-up"><strong>Success criteria, set before build</strong></p>
+            <h2 class="n-title n-up">The idea, and how we'd know it worked</h2>
+            <p class="n-up">Use the migration to build something people can trust: a clear, live answer to “where is my money right now?” It had to be honest when a transfer fails too, so nobody needs to call just to feel safe.</p>
+            <p class="n-up"><strong>How we'd know, decided before we built anything</strong></p>
             <ul class="n-dot-list">
-              <li class="n-up">Support deflection: fewer “where is my transfer?” contacts after launch</li>
-              <li class="n-up">Tracker engagement: how often customers open the Tracker instead of calling</li>
+              <li class="n-up">Fewer “where is my transfer?” calls after launch</li>
+              <li class="n-up">How often people open the Tracker instead of calling</li>
             </ul>
-            <p class="n-up">Both instrumented at launch, with the readout scoped to the first post-launch window.</p>
+            <p class="n-up">We set up tracking for both at launch, with a first check planned shortly after.</p>
           </div>
 
         </div>
 
         <!-- ── Insight moment ── -->
         <div class="n-card n-moment n-rise" data-reveal>
-          <p class="n-moment-quote n-up">“The MT→MX migration was a compliance mandate. It was also, quietly, the raw material for a trust feature no one had thought to build.”</p>
-          <p class="n-moment-cite n-up">The reframe behind the project</p>
+          <p class="n-moment-quote n-up">“The MT→MX migration was something we had to do. It also handed us everything we needed for a feature nobody had thought to build.”</p>
+          <p class="n-moment-cite n-up">The idea behind the project</p>
         </div>
 
         <!-- ── How I approached it ── -->
         <div class="n-card n-rise" data-reveal>
           <h2 class="n-title n-up">How I ran it</h2>
-          <p class="n-lead n-up">Two shifts made it fundable: the move to ISO 20022 meant payment messages now carried rich, structured status end to end, and a design-system refresh gave license to rebuild rather than patch. I catalogued every state a transfer can occupy, including the failure and reversal branches banks usually hide, and made that map the single source of truth across product, engineering, QA, and compliance. It set scope, drove estimates, and became the contract every team built against, so we weren't renegotiating the state space one screen at a time.</p>
+          <p class="n-lead n-up">Two things made this possible. The new format sends detailed status with every payment, from start to finish. And a design system refresh meant we could rebuild the screens instead of patching them. I listed every state a transfer can be in, including the failures and reversals banks usually hide. That list became the one reference for product, engineering, QA and compliance. It set the scope, shaped the estimates, and meant we never had to argue about states one screen at a time.</p>
         </div>
 
         <!-- ── The journey ── -->
         <div class="n-card n-rise" data-reveal>
           <h2 class="n-title n-up">The journey</h2>
-          <p class="n-up">A transfer isn't one event: it's a journey through many states, and the product bet was to show all of them, including the failures and reversals banks usually hide behind “pending”. Exposing bad news honestly is what earns trust, so failure and reversal states were in scope from day one, each with a name, a plain-language status, and a defined next step.</p>
+          <p class="n-up">A transfer isn't one moment. It moves through many steps, and we chose to show all of them, including the failures and reversals banks usually hide behind “pending”. Being honest about bad news is what builds trust. So failures and reversals were in from day one, each with a name, a plain status and a clear next step.</p>
           <div class="n-img-block n-img-block--flush n-up">
             <img src="assets/mtmx-happy-flow.webp" alt="The happy path: a transfer moving through its states from sent to completed" width="8838" height="4101" loading="lazy" decoding="async" />
           </div>
@@ -134,24 +134,24 @@
 
         <!-- ── Execution decisions that drove the outcome ── -->
         <div class="n-card n-rise" data-reveal>
-          <h2 class="n-title n-up">Two decisions that made it deflect, not just display</h2>
-          <p class="n-up">The metric wasn't “did we show status”, it was “did customers stop calling”. Two calls did most of that work.</p>
+          <h2 class="n-title n-up">Two decisions aimed at fewer calls</h2>
+          <p class="n-up">Showing a status was never the goal. The goal was for people to stop calling. Two decisions did most of the work.</p>
           <ul class="n-dot-list n-up">
-            <li><strong>Split Details from Tracker.</strong> The old screen answered <em>what is this transaction?</em> and <em>where is it right now?</em> on one surface. Separating them let the Tracker be a clean, glanceable timeline: the thing that actually replaces a phone call, while Details held the reference facts for records and disputes.</li>
-            <li><strong>Wrote status names to answer the customer, not to mirror the back-end.</strong> “Processing” became “Checking your transfer”; “Failed” became “Money not sent”, which answers the only question that matters: did money leave? Labels this clear are what let the feature deflect contacts instead of generating them.</li>
+            <li><strong>I split Details from Tracker.</strong> The old screen tried to answer two questions at once: <em>what is this transaction?</em> and <em>where is it right now?</em> Splitting them let the Tracker be a simple timeline you read at a glance, the thing that replaces a phone call. Details kept the reference info for records and disputes.</li>
+            <li><strong>I named statuses for the customer, not the system.</strong> “Processing” became “Checking your transfer”. “Failed” became “Money not sent”, which answers the only question that matters: did my money leave? Clear labels like these mean fewer confused calls, not more.</li>
           </ul>
         </div>
 
         <!-- ── Deep-dive: Cancellation ── -->
         <div class="n-card n-rise" data-reveal>
-          <h2 class="n-title n-up">A scope cut, settled by one fact</h2>
-          <p class="n-up">Midway through, a single fact from engineering rewrote a whole branch of the plan: <strong>cancellation can only happen before the debit is taken.</strong> I used it to cut scope hard:</p>
+          <h2 class="n-title n-up">One fact that cut the scope</h2>
+          <p class="n-up">Halfway through, engineering told us something that changed a whole part of the plan: <strong>you can only cancel a transfer before the money leaves your account.</strong> That let me cut a lot:</p>
           <ul class="n-dot-list n-up">
-            <li>Deleted an entire class of states from the build: cancellation-after-debit, partial refunds. Less to design, spec, test, and support.</li>
-            <li>Simplified the copy: no refund language needed, just clear confirmation that <em>the account was never charged.</em></li>
-            <li>Collapsed the flow to a single clean path, de-risking the release against a fixed migration deadline.</li>
+            <li>We dropped a whole group of states: cancelling after the money's gone, and partial refunds. Less to design, spec, test and support.</li>
+            <li>The copy got simpler. No refund wording, just a clear note that <em>you were never charged.</em></li>
+            <li>The flow became one clean path, which made the fixed migration deadline a lot less risky.</li>
           </ul>
-          <p class="n-up">Business logic like this is cheapest to lock down before the screens multiply, so I drove the open questions to closure early, kept as grouped, tagged comments routed to their decision owners, so nothing stayed ambiguous by accident.</p>
+          <p class="n-up">Rules like this are cheapest to settle before the screens pile up. So I pushed every open question to an answer early. I kept them as grouped, tagged comments and sent each one to whoever owned the decision, so nothing stayed unclear by accident.</p>
           <div class="n-img-block n-img-block--flush n-up">
             <img src="assets/mtmx-cancellation-flow.webp" alt="Cancellation flow: pending transaction, confirm sheet, PIN, cancelled screen" width="4955" height="2104" loading="lazy" decoding="async" />
           </div>
@@ -163,18 +163,18 @@
           <div class="n-card n-rise" data-reveal>
             <h2 class="n-title n-up">What shipped</h2>
             <ul class="n-dot-list">
-              <li class="n-up">Shipped in production as part of Rakbank's international payments, on the migration deadline</li>
-              <li class="n-up">Customers now see live, step-level status for SWIFT transfers, including failures and reversals, instead of a single “pending”</li>
-              <li class="n-up">Deflection and engagement instrumented at launch, with the first readout scoped to the post-launch window</li>
+              <li class="n-up">Live in Rakbank's international payments, delivered on the migration deadline</li>
+              <li class="n-up">Customers now see every step of a SWIFT transfer, failures and reversals included, instead of just “pending”</li>
+              <li class="n-up">Tracking for support calls and Tracker use went live at launch, with a first check planned shortly after</li>
             </ul>
           </div>
 
           <div class="n-card n-rise" data-reveal>
-            <h2 class="n-title n-up">The roadmap from here</h2>
+            <h2 class="n-title n-up">What's next</h2>
             <ul class="n-dot-list">
-              <li class="n-up">Proactive status via push notifications, deferred to a fast-follow so v1 could ship on the mandate deadline</li>
-              <li class="n-up">Validate comprehension of the rarer states; “Reversal pending” is accurate but untested with real users</li>
-              <li class="n-up">Read Tracker engagement against support contact rates to quantify the deflection and trust effect</li>
+              <li class="n-up">Push notifications, so people get updates without opening the app. We moved this to the next release so v1 could hit the deadline</li>
+              <li class="n-up">Test the rarer states with real users. “Reversal pending” is accurate, but we haven't checked that people understand it</li>
+              <li class="n-up">Compare Tracker use with support calls to see how much it really helped</li>
             </ul>
           </div>
 
@@ -183,14 +183,14 @@
         <!-- ── Looking back ── -->
         <div class="n-card n-rise" data-reveal>
           <h2 class="n-title n-up">Looking back</h2>
-          <p class="n-up">What started as a mandatory back-end migration became a product question: how do you make someone feel safe about money they can't see, and how do you know it worked?</p>
-          <p class="n-up">The answer wasn't a fancier progress bar. It was spotting the opportunity inside a compliance mandate, telling the truth at every step, especially the ones that <span class="n-draw">go wrong<svg viewBox="0 0 100 10" preserveAspectRatio="none"><path pathLength="1" d="M1,7 C20,2 45,2 60,5 S90,9 99,4"/></svg></span>, and instrumenting it so trust becomes something you can measure.</p>
+          <p class="n-up">This started as a back-end migration we had to do. It turned into a product question: how do you make someone feel safe about money they can't see, and how do you know it worked?</p>
+          <p class="n-up">The answer wasn't a fancier progress bar. It was spotting the chance hiding inside a required change, telling the truth at every step, especially the ones that <span class="n-draw">go wrong<svg viewBox="0 0 100 10" preserveAspectRatio="none"><path pathLength="1" d="M1,7 C20,2 45,2 60,5 S90,9 99,4"/></svg></span>, and tracking it so you can actually measure trust.</p>
         </div>
 
         <!-- ── Closing CTA ── -->
         <div class="n-card n-cta n-rise" data-reveal>
           <h2 class="n-title n-up">Want to talk through the details?</h2>
-          <p class="n-up">Happy to walk through the decisions, the state space, and what didn't make the cut.</p>
+          <p class="n-up">Happy to walk you through the decisions, the full list of states, and what didn't make it in.</p>
           <a href="https://www.linkedin.com/in/basel-hammami-706521155/" target="_blank" rel="noopener" class="n-pill n-up">Get in touch <span aria-hidden="true">↗</span></a>
         </div>
 
